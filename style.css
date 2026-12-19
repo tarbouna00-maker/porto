@@ -311,4 +311,34 @@ body {
 .welcome-scene.entering {
     transform: scale(5);
     opacity: 0;
+}.chrome-portal {
+    width: 85vw;
+    height: 100%;
+    max-width: 1200px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(30px, 5vw, 80px);
+}
+
+.welcome-content h2 {
+    font-size: clamp(25px, 3.5vw, 55px);
+}
+
+.eyebrow {
+    font-size: 10px;
+}
+
+.subtitle {
+    font-size: 12px;
+}
+
+.enter-btn {
+    padding: 12px 28px;
+    font-size: 12px;
+}
+
+.orbit {
+    width: 65%;
+    height: 65%;
 }
