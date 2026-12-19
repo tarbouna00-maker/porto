@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA Portfolio</title>
 
 <style>
 * {
@@ -12,79 +13,99 @@
 }
 
 body {
-    background: #13131d;
+    background: #12121c;
     font-family: Arial, sans-serif;
+    overflow: hidden;
 }
 
-#loader {
+.loader {
     position: fixed;
     inset: 0;
-    background: #13131d;
-    overflow: hidden;
+    background: #12121c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     z-index: 9999;
-    transition: opacity 0.8s ease, visibility 0.8s;
+    transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.loader.hide {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* Logo */
+.logo {
+    width: clamp(150px, 26vw, 380px);
+    position: relative;
+    z-index: 2;
+    animation: logoReveal 2s ease forwards;
+}
+
+@keyframes logoReveal {
+    0% {
+        opacity: 0;
+        transform: scale(0.85);
+    }
+    50%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
 }
 
 /* Neon Lines */
-
-.neon-lines {
+.neon {
     position: absolute;
+    inset: 0;
     width: 100%;
-    height: 100%;
+    height: 85%;
 }
 
-.neon {
+.neon path {
     fill: none;
     stroke-width: 3;
     stroke-linecap: round;
-    animation: float 5s ease-in-out infinite alternate;
+    stroke-dasharray: 2500;
+    stroke-dashoffset: 2500;
+    animation: draw 1.8s ease forwards;
 }
 
 .pink {
-    stroke: #ff36b9;
-    filter: drop-shadow(0 0 6px #ff36b9);
+    stroke: #ff39c9;
+    filter: drop-shadow(0 0 6px #ff39c9);
 }
 
 .green {
-    stroke: #c6ff32;
-    filter: drop-shadow(0 0 6px #c6ff32);
-    animation-delay: -1s;
+    stroke: #caff35;
+    filter: drop-shadow(0 0 6px #caff35);
 }
 
 .blue {
-    stroke: #55dcff;
-    filter: drop-shadow(0 0 6px #55dcff);
-    animation-delay: -2s;
+    stroke: #52e8ff;
+    filter: drop-shadow(0 0 6px #52e8ff);
 }
 
 .purple {
-    stroke: #9562ff;
-    filter: drop-shadow(0 0 6px #9562ff);
-    animation-delay: -3s;
+    stroke: #9b65ff;
+    filter: drop-shadow(0 0 6px #9b65ff);
 }
 
-@keyframes float {
-    0% {
-        transform: translate(0, 0);
-    }
-    100% {
-        transform: translate(20px, -25px);
+@keyframes draw {
+    to {
+        stroke-dashoffset: 0;
     }
 }
 
-/* Loading Section */
-
-.loading-container {
+/* Loading */
+.loading-area {
     position: absolute;
-    bottom: 6%;
-    left: 5%;
-    width: 90%;
+    bottom: 5%;
+    left: 4%;
+    width: 92%;
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 40px;
-    padding-top: 20px;
-    border-top: 1px solid #292932;
 }
 
 .loading-left {
@@ -92,122 +113,133 @@ body {
 }
 
 .loading-text {
-    color: #b5b5bf;
+    color: white;
     font-size: 11px;
-    letter-spacing: 1px;
+    letter-spacing: 2px;
     margin-bottom: 15px;
 }
 
 .progress-track {
-    width: 100%;
-    height: 3px;
-    background: #35353f;
-    border-radius: 10px;
-    overflow: hidden;
+    height: 2px;
+    background: #393942;
 }
 
 .progress-bar {
-    width: 0%;
     height: 100%;
-    background: #c6ff32;
-    box-shadow: 0 0 12px #c6ff32;
-    transition: width 0.1s linear;
+    width: 0%;
+    background: #caff35;
+    box-shadow: 0 0 10px #caff35;
 }
 
-.percentage {
+.counter {
     color: white;
-    font-size: clamp(32px, 5vw, 65px);
+    font-size: clamp(30px, 5vw, 65px);
     font-weight: bold;
-    line-height: 1;
 }
 
-.percentage span {
-    color: #c6ff32;
-    font-size: 0.45em;
+.counter span {
+    color: #caff35;
+    font-size: 25px;
 }
 
-#loader.finished {
-    opacity: 0;
-    visibility: hidden;
+#home {
+    min-height: 100vh;
 }
-
 </style>
 </head>
 
 <body>
 
-<div id="loader">
+<div class="loader" id="loader">
 
-    <svg class="neon-lines"
-         viewBox="0 0 1920 1080"
+    <svg class="neon"
+         viewBox="0 0 1440 800"
          preserveAspectRatio="none">
 
-        <path class="neon pink"
-              d="M -100 450 C 250 400, 350 -150, 750 -100
-                 S 1450 -100, 2000 180"/>
+        <path class="pink"
+        d="M-50 350 C150 350 230 80 410 -30"/>
 
-        <path class="neon green"
-              d="M -50 800 C 250 550, 100 150, 700 180
-                 S 1300 -80, 2000 40"/>
+        <path class="pink"
+        d="M1100 -40 L1500 130"/>
 
-        <path class="neon blue"
-              d="M 2000 180 C 1450 50, 1350 300, 1550 550
-                 S 1800 850, 1550 1050"/>
+        <path class="green"
+        d="M-30 650 C160 420 70 160 470 150
+           S850 110 1100 35 S1400 20 1500 40"/>
 
-        <path class="neon pink"
-              d="M 950 1000 C 1000 500, 1250 800, 1550 750
-                 S 1650 450, 2000 600"/>
+        <path class="blue"
+        d="M1500 150 C950 50 1000 350 1170 490
+           S1300 700 1230 850"/>
 
-        <path class="neon purple"
-              d="M -100 1000 C 250 700, 450 950, 750 970
-                 S 1300 650, 2000 850"/>
+        <path class="pink"
+        d="M730 850 C750 480 950 650 1100 650
+           S1320 650 1310 550 S1400 450 1500 520"/>
+
+        <path class="purple"
+        d="M-30 800 C150 650 350 750 510 800"/>
+
+        <path class="purple"
+        d="M930 850 C1100 680 1280 670 1500 740"/>
 
     </svg>
 
-    <div class="loading-container">
+    <img src="assets/LOGO.png"
+         class="logo"
+         alt="MA Logo">
+
+    <div class="loading-area">
 
         <div class="loading-left">
             <div class="loading-text">LOADING</div>
 
             <div class="progress-track">
-                <div class="progress-bar" id="bar"></div>
+                <div class="progress-bar" id="progress"></div>
             </div>
         </div>
 
-        <div class="percentage">
-            <strong id="counter">00</strong><span>%</span>
+        <div class="counter">
+            <b id="number">00</b><span>%</span>
         </div>
 
     </div>
 
 </div>
 
+<!-- Next Page -->
+<main id="home">
+    <!-- هنضيف الصفحة الرئيسية هنا -->
+</main>
+
 <script>
 
-let progress = 0;
+const duration = 2000;
+const start = performance.now();
 
-const counter = document.getElementById("counter");
-const bar = document.getElementById("bar");
-const loader = document.getElementById("loader");
+function loading(now) {
 
-const loading = setInterval(() => {
+    const elapsed = now - start;
 
-    progress++;
+    const percent = Math.min(
+        Math.floor((elapsed / duration) * 100),
+        100
+    );
 
-    counter.textContent = String(progress).padStart(2, "0");
-    bar.style.width = progress + "%";
+    document.getElementById("number").textContent =
+        String(percent).padStart(2, "0");
 
-    if (progress >= 100) {
+    document.getElementById("progress").style.width =
+        percent + "%";
 
-        clearInterval(loading);
+    if (percent < 100) {
+        requestAnimationFrame(loading);
+    } else {
+        document.getElementById("loader")
+            .classList.add("hide");
 
-        setTimeout(() => {
-            loader.classList.add("finished");
-        }, 400);
-
+        document.body.style.overflow = "auto";
     }
+}
 
-}, 35);
+requestAnimationFrame(loading);
 
 </script>
 
