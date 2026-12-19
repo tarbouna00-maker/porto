@@ -30,7 +30,9 @@ requestAnimationFrame(loading);
 function enterPortfolio() {
     document.querySelector(".welcome-scene")
         .classList.add("entering");
-}(() => {
+}
+
+;(() => {
     const canvas = document.createElement("canvas");
     document.body.appendChild(canvas);
 
