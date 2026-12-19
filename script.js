@@ -903,30 +903,151 @@ if (happyCat) {
     if (!gallery) return;
 
     const groups = [
-        { title: "Visual identity", images: [42, 41, 40, 39, 38, 37, 36] },
-        { title: "Color & typography", images: [35] },
-        { title: "Brand patterns", images: [34, 33] },
-        { title: "Stationery & applications", images: [32, 31, 30, 29, 28, 27] },
-        { title: "A sweeter way", images: [26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14] },
-        { title: "Social media", images: [13, 12, 11, 10, 9, 8] },
-        { title: "Interactive campaign", images: [7, 6, 5, 4, 3] },
-        { title: "Brand roll-up", images: [2, 1] }
+        {
+            title: "Visual identity",
+            description: "A custom F monogram, fruit-inspired leaf details and a soft, refreshing visual language.",
+            rows: [
+                [[42, "Primary logo"], [41, "Brand mark"]],
+                [[40, "Logo exploration"], [39, "Monochrome logo variations"]],
+                [[38, "Secondary horizontal lockup"], [37, "Stacked lockup"], [36, "Clear space"]]
+            ]
+        },
+        {
+            title: "Color & typography",
+            description: "Pastel pink and mint balance sweetness with a natural, fresh feel.",
+            palette: true,
+            rows: [
+                [[35, "Typography system"], ["fonts", ""]]
+            ]
+        },
+        {
+            title: "Brand patterns",
+            description: "Two leaf-based patterns extend the identity across applications.",
+            rows: [
+                [[34, "Pattern 01 · Dense leaf texture"], [33, "Pattern 02 · Botanical repetition"]]
+            ]
+        },
+        {
+            title: "Stationery & applications",
+            description: "A coordinated set of branded print materials, from business essentials to promotional items.",
+            rows: [
+                [[32, "Business cards"], [31, "Letterhead"]],
+                [[30, "DL envelope"], [29, "Folder"]],
+                [[28, "Calendar and promotional applications"], [27, "Folder dieline"]]
+            ]
+        },
+        {
+            title: "A sweeter way",
+            description: "The campaign turns fruit and candy into characters in a colorful amusement-park world.",
+            rows: [
+                [[26, "Leaf hammock"], [25, "Fruit balloon"], [24, "Strawberry swing"]],
+                [[23, "Orange playground"], [22, "Pineapple slide"], [21, "Kiwi swing"], [20, "Berry slide"]],
+                [[19, "Outdoor mockup"], [18, "Outdoor mockup"], [17, "Outdoor mockup"]],
+                [[16, "Indoor mockup"], [15, "Indoor mockup"], [14, "Indoor mockup"]]
+            ]
+        },
+        {
+            title: "Social media",
+            description: "The same playful world adapts into square-format digital posts and social placements.",
+            rows: [
+                [[13, "Orange trampoline"], [12, "Banana skateboard"], [11, "Fruit roller coaster"]],
+                [[10, "Social mockup"], [9, "Social mockup"], [8, "Social mockup"]]
+            ]
+        },
+        {
+            title: "Interactive campaign",
+            description: "Scan the QR poster, jump through a fruit-themed game and unlock a gift reward.",
+            rows: [
+                [[7, "01 · Scan to play"], [6, "02 · Game concept"], [5, "03 · Reward screen"]],
+                [[4, "Interactive outdoor poster"], [3, "Audience engagement concept"]]
+            ]
+        },
+        {
+            title: "Brand roll-up",
+            description: "A compact overview of the identity for physical displays.",
+            rows: [
+                [[2, ""], [1, ""], ["ending", ""]]
+            ]
+        }
     ];
 
-    gallery.innerHTML = groups.map(group => `
-        <section class="fruvia-group">
+    const colors = [
+        ["#D6789F", "Berry pink"],
+        ["#FBD2DC", "Blush"],
+        ["#F0F9F8", "Soft white"],
+        ["#B3D8D4", "Light mint"],
+        ["#74ADA4", "Sage mint"]
+    ];
+
+    function renderItem(item) {
+        const [number, caption] = item;
+
+        if (number === "fonts") {
+            return `
+                <div class="fruvia-fonts">
+                    <h3>Easter Moment</h3>
+                    <p>Display titles and expressive brand headlines</p>
+                    <hr>
+                    <h3>Myriad Pro</h3>
+                    <p>Supporting text and everyday communication</p>
+                </div>`;
+        }
+
+        if (number === "ending") {
+            return `
+                <div class="fruvia-end-card">
+                    <h2>FRUVIA.</h2>
+                    <p>Healthy Candy, Happy You</p>
+                    <p>Brand identity and campaign</p>
+                    <button class="fruvia-return">
+                        ← Back to Brand Identity
+                    </button>
+                </div>`;
+        }
+
+        return `
+            <figure class="fruvia-item">
+                <img
+                    src="assets/1/FRUVIA${String(number).padStart(2, "0")}.png"
+                    alt="${caption || "Fruvia brand roll-up"}"
+                    loading="lazy"
+                >
+                <figcaption>${caption}</figcaption>
+            </figure>`;
+    }
+
+    gallery.innerHTML = groups.map((group, index) => `
+        <section class="fruvia-group fruvia-group-${index + 1}">
             <h2>${group.title}</h2>
-            <div class="fruvia-grid">
-                ${group.images.map(n => `
-                    <img 
-                        src="assets/1/FRUVIA${String(n).padStart(2, "0")}.png"
-                        alt="Fruvia design ${n}"
-                        loading="lazy"
-                    >
-                `).join("")}
-            </div>
+            <p class="fruvia-description">${group.description}</p>
+
+            ${group.palette ? `
+                <div class="fruvia-palette">
+                    ${colors.map(([hex, name]) => `
+                        <div class="palette-item">
+                            <div style="background:${hex}">
+                                ${hex}
+                            </div>
+                            <span>${name}</span>
+                        </div>
+                    `).join("")}
+                </div>
+            ` : ""}
+
+            ${group.rows.map((row, rowIndex) => `
+                <div class="fruvia-row row-${rowIndex + 1}"
+                     style="--columns:${row.length}">
+                    ${row.map(renderItem).join("")}
+                </div>
+            `).join("")}
         </section>
     `).join("");
+
+    gallery.querySelector(".fruvia-return")
+        .addEventListener("click", () => {
+            document.getElementById("close-fruvia").click();
+        });
+
 })();
 ;(() => {
     const brand = document.getElementById("brand-projects");
@@ -973,4 +1094,37 @@ if (happyCat) {
             fruvia.hidden = true;
         });
     });
+})();
+;(() => {
+    const items = document.querySelectorAll(
+        "#fruvia-project .fruvia-item, " +
+        "#fruvia-project .palette-item, " +
+        "#fruvia-project .fruvia-fonts"
+    );
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(40px) scale(.96)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0) scale(1)"
+                    }
+                ], {
+                    duration: 850,
+                    easing: "cubic-bezier(.16,1,.3,1)"
+                });
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.15
+    });
+
+    items.forEach(item => observer.observe(item));
 })();
