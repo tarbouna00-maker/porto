@@ -1111,3 +1111,20 @@ body {
 html {
     scroll-behavior: smooth;
 }
+.about-section[hidden],
+.portfolio-hero[hidden] {
+    display: none !important;
+}
+
+.main-portfolio.about-active {
+    min-height: 0;
+}
+
+.about-section {
+    min-height: 90vh;
+    padding: 0 5%;
+}
+
+.about-layout {
+    min-height: 85vh;
+}

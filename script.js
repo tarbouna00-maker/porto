@@ -328,3 +328,56 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
     });
 
 })();
+;(() => {
+    const main = document.querySelector("#main-portfolio");
+    const hero = document.querySelector(".portfolio-hero");
+    const about = document.querySelector("#about");
+
+    const homeLink = document.querySelector(
+        '.portfolio-nav a[href="#main-portfolio"]'
+    );
+
+    const aboutLink = document.querySelector(
+        '.portfolio-nav a[href="#about"]'
+    );
+
+    function showScreen(isAbout) {
+        hero.hidden = isAbout;
+        about.hidden = !isAbout;
+
+        main.classList.toggle("about-active", isAbout);
+
+        homeLink.classList.toggle("active", !isAbout);
+        aboutLink.classList.toggle("active", isAbout);
+
+        window.scrollTo({ top: 0, behavior: "instant" });
+
+        const screen = isAbout ? about : hero;
+
+        screen.animate([
+            {
+                opacity: 0,
+                transform: "translateX(60px)",
+                filter: "blur(15px)"
+            },
+            {
+                opacity: 1,
+                transform: "translateX(0)",
+                filter: "blur(0)"
+            }
+        ], {
+            duration: 850,
+            easing: "cubic-bezier(.16,1,.3,1)"
+        });
+    }
+
+    homeLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showScreen(false);
+    });
+
+    aboutLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        showScreen(true);
+    });
+})();
