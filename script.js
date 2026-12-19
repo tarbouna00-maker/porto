@@ -275,3 +275,56 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
         `<span class="letter" style="--i:${i}" aria-hidden="true">${letter}</span>`
     ).join("");
 });
+;(() => {
+    const about = document.querySelector("#about");
+    const character = document.querySelector(".character-wrapper");
+    const eyes = document.querySelectorAll(".tracking-eye");
+
+    if (!about || !character) return;
+
+    document.addEventListener("pointermove", (e) => {
+
+        eyes.forEach(eye => {
+            const rect = eye.getBoundingClientRect();
+
+            const x = e.clientX - (rect.left + rect.width / 2);
+            const y = e.clientY - (rect.top + rect.height / 2);
+
+            const angle = Math.atan2(y, x);
+
+            const moveX = Math.cos(angle) * rect.width * 0.15;
+            const moveY = Math.sin(angle) * rect.height * 0.08;
+
+            eye.querySelector(".pupil").style.transform =
+                `translate(${moveX}px, ${moveY}px)`;
+        });
+
+        const x = (e.clientX / window.innerWidth - 0.5) * 8;
+        const y = (e.clientY / window.innerHeight - 0.5) * 5;
+
+        character.style.transform =
+            `rotateY(${x}deg) rotateX(${-y}deg)`;
+    });
+
+    document.documentElement.addEventListener("pointerleave", () => {
+        character.style.transform = "none";
+
+        eyes.forEach(eye => {
+            eye.querySelector(".pupil").style.transform = "none";
+        });
+    });
+
+    about.querySelectorAll(".about-sticker").forEach(sticker => {
+        sticker.addEventListener("click", () => {
+            sticker.animate([
+                { rotate: "0deg", scale: "1" },
+                { rotate: "180deg", scale: "1.3" },
+                { rotate: "360deg", scale: "1" }
+            ], {
+                duration: 800,
+                easing: "ease-out"
+            });
+        });
+    });
+
+})();
