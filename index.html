@@ -5,147 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>MA Portfolio</title>
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    background: #12121c;
-    font-family: Arial, sans-serif;
-    overflow: hidden;
-}
-
-.loader {
-    position: fixed;
-    inset: 0;
-    background: #12121c;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 9999;
-    transition: opacity 0.5s ease, visibility 0.5s;
-}
-
-.loader.hide {
-    opacity: 0;
-    visibility: hidden;
-}
-
-/* Logo */
-.logo {
-    width: clamp(150px, 26vw, 380px);
-    position: relative;
-    z-index: 2;
-    animation: logoReveal 2s ease forwards;
-}
-
-@keyframes logoReveal {
-    0% {
-        opacity: 0;
-        transform: scale(0.85);
-    }
-    50%, 100% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-/* Neon Lines */
-.neon {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 85%;
-}
-
-.neon path {
-    fill: none;
-    stroke-width: 3;
-    stroke-linecap: round;
-    stroke-dasharray: 2500;
-    stroke-dashoffset: 2500;
-    animation: draw 1.8s ease forwards;
-}
-
-.pink {
-    stroke: #ff39c9;
-    filter: drop-shadow(0 0 6px #ff39c9);
-}
-
-.green {
-    stroke: #caff35;
-    filter: drop-shadow(0 0 6px #caff35);
-}
-
-.blue {
-    stroke: #52e8ff;
-    filter: drop-shadow(0 0 6px #52e8ff);
-}
-
-.purple {
-    stroke: #9b65ff;
-    filter: drop-shadow(0 0 6px #9b65ff);
-}
-
-@keyframes draw {
-    to {
-        stroke-dashoffset: 0;
-    }
-}
-
-/* Loading */
-.loading-area {
-    position: absolute;
-    bottom: 5%;
-    left: 4%;
-    width: 92%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-}
-
-.loading-left {
-    width: 78%;
-}
-
-.loading-text {
-    color: white;
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-.progress-track {
-    height: 2px;
-    background: #393942;
-}
-
-.progress-bar {
-    height: 100%;
-    width: 0%;
-    background: #caff35;
-    box-shadow: 0 0 10px #caff35;
-}
-
-.counter {
-    color: white;
-    font-size: clamp(30px, 5vw, 65px);
-    font-weight: bold;
-}
-
-.counter span {
-    color: #caff35;
-    font-size: 25px;
-}
-
-#home {
-    min-height: 100vh;
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 
 <body>
@@ -206,42 +66,51 @@ body {
 
 <!-- Next Page -->
 <main id="home">
-    <!-- هنضيف الصفحة الرئيسية هنا -->
+
+    <header class="intro-header">
+        <div class="brand">
+            <img src="assets/LOGO.png" alt="Logo">
+            <div>
+                <strong>MARAM AYMAN</strong>
+                <small>GRAPHIC DESIGNER</small>
+            </div>
+        </div>
+
+        <button class="skip" onclick="enterPortfolio()">
+            Skip intro
+        </button>
+    </header>
+
+    <section class="welcome-scene">
+
+        <div class="orbit orbit-green"></div>
+        <div class="orbit orbit-pink"></div>
+        <div class="orbit orbit-blue"></div>
+
+        <img class="chrome-portal"
+             src="assets/Liquid_Chrome_Portal.png"
+             alt="Chrome Portal">
+
+        <div class="welcome-content">
+            <p class="eyebrow">STEP INTO MY CREATIVE WORLD</p>
+
+            <h1>WELCOME</h1>
+            <h2>to my world.</h2>
+
+            <p class="subtitle">
+                A little imagination. A lot of design.
+            </p>
+
+            <button class="enter-btn" onclick="enterPortfolio()">
+                Enter portfolio <span>✳</span>
+            </button>
+        </div>
+
+    </section>
+
 </main>
 
-<script>
-
-const duration = 2000;
-const start = performance.now();
-
-function loading(now) {
-
-    const elapsed = now - start;
-
-    const percent = Math.min(
-        Math.floor((elapsed / duration) * 100),
-        100
-    );
-
-    document.getElementById("number").textContent =
-        String(percent).padStart(2, "0");
-
-    document.getElementById("progress").style.width =
-        percent + "%";
-
-    if (percent < 100) {
-        requestAnimationFrame(loading);
-    } else {
-        document.getElementById("loader")
-            .classList.add("hide");
-
-        document.body.style.overflow = "auto";
-    }
-}
-
-requestAnimationFrame(loading);
-
-</script>
+<script src="script.js"></script>
 
 </body>
 </html>
