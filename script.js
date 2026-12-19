@@ -898,3 +898,79 @@ if (happyCat) {
         work.after(brand);
     }
 })();
+;(() => {
+    const gallery = document.getElementById("fruvia-gallery");
+    if (!gallery) return;
+
+    const groups = [
+        { title: "Visual identity", images: [42, 41, 40, 39, 38, 37, 36] },
+        { title: "Color & typography", images: [35] },
+        { title: "Brand patterns", images: [34, 33] },
+        { title: "Stationery & applications", images: [32, 31, 30, 29, 28, 27] },
+        { title: "A sweeter way", images: [26, 25, 24, 23, 22, 21, 20, 19, 18, 17, 16, 15, 14] },
+        { title: "Social media", images: [13, 12, 11, 10, 9, 8] },
+        { title: "Interactive campaign", images: [7, 6, 5, 4, 3] },
+        { title: "Brand roll-up", images: [2, 1] }
+    ];
+
+    gallery.innerHTML = groups.map(group => `
+        <section class="fruvia-group">
+            <h2>${group.title}</h2>
+            <div class="fruvia-grid">
+                ${group.images.map(n => `
+                    <img 
+                        src="assets/1/FRUVIA${String(n).padStart(2, "0")}.png"
+                        alt="Fruvia design ${n}"
+                        loading="lazy"
+                    >
+                `).join("")}
+            </div>
+        </section>
+    `).join("");
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const fruvia = document.getElementById("fruvia-project");
+    const view = document.getElementById("view-brand-project");
+
+    if (!brand || !fruvia || !view) return;
+
+    brand.after(fruvia);
+
+    view.addEventListener("click", () => {
+        const firstCard = brand.querySelectorAll(".brand-card")[0];
+
+        if (firstCard.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        fruvia.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        fruvia.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function backToBrand() {
+        fruvia.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    document.getElementById("back-to-brand")
+        .addEventListener("click", backToBrand);
+
+    document.getElementById("close-fruvia")
+        .addEventListener("click", backToBrand);
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            fruvia.hidden = true;
+        });
+    });
+})();

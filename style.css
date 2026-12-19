@@ -2050,4 +2050,139 @@ html {
 .brand-view:hover {
     transform: scale(1.07);
     box-shadow: 0 0 30px #caff3560;
+}.project-details[hidden] {
+    display: none !important;
+}
+
+.project-details {
+    background: #191620;
+    color: #f5f5ed;
+    padding: 40px 5% 70px;
+}
+
+.project-back {
+    background: transparent;
+    color: #caff35;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 40px;
+}
+
+.project-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+    gap: 60px;
+    min-height: 65vh;
+}
+
+.project-category {
+    color: #caff35;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.project-intro h1 {
+    font-size: clamp(55px, 8vw, 120px);
+    color: #d77b9c;
+    margin: 20px 0;
+}
+
+.project-intro p,
+.project-concept p {
+    color: #bdb9c7;
+    line-height: 1.8;
+}
+
+.project-role {
+    margin-top: 35px;
+}
+
+.project-role h4 {
+    color: #caff35;
+}
+
+.project-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-cover img {
+    width: 100%;
+    position: relative;
+    z-index: 2;
+    border-radius: 18px;
+}
+
+.project-concept {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 40px;
+    padding: 30px 0;
+    border-top: 1px solid #ffffff20;
+}
+
+.fruvia-group {
+    padding: 35px 0;
+    border-top: 1px solid #ffffff20;
+}
+
+.fruvia-group h2 {
+    font-size: clamp(25px, 3vw, 45px);
+    margin: 0 0 25px;
+}
+
+.fruvia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.fruvia-grid img {
+    width: 100%;
+    display: block;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .4s, box-shadow .4s;
+}
+
+.fruvia-grid img:hover {
+    transform: translateY(-6px) scale(1.02);
+    box-shadow: 0 10px 30px #d77b9c40;
+}
+
+.project-ending {
+    padding: 60px 20px;
+    text-align: center;
+    background: #ffffff05;
+    border-radius: 20px;
+}
+
+.project-ending h2 {
+    color: #d77b9c;
+    font-size: 65px;
+}
+
+.project-ending button {
+    background: #caff35;
+    color: #111;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 50px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .project-hero,
+    .project-concept {
+        grid-template-columns: 1fr;
+    }
+
+    .fruvia-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
