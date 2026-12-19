@@ -2314,3 +2314,48 @@ html {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+#fruvia-project .project-hero {
+    display: grid !important;
+    grid-template-columns: 44% 53% !important;
+    gap: 3%;
+    align-items: center;
+    min-height: 0;
+    padding: 45px 0;
+}
+
+#fruvia-project .project-intro {
+    width: 100%;
+}
+
+#fruvia-project .project-intro h1 {
+    font-size: clamp(45px, 7vw, 120px);
+}
+
+#fruvia-project .project-intro p {
+    max-width: 380px;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+#fruvia-project .project-cover {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+#fruvia-project .project-cover img {
+    width: 100% !important;
+    height: auto;
+    border-radius: 18px;
+}
+
+#fruvia-project .project-cover .brand-orbit {
+    width: 115%;
+    height: 110%;
+}
+
+@media (max-width: 768px) {
+    #fruvia-project .project-hero {
+        grid-template-columns: 1fr !important;
+    }
+}
