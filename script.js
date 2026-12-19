@@ -740,3 +740,45 @@ if (happyCat) {
         }
     });
 })();
+;(() => {
+    const footer = document.querySelector("#site-footer");
+    const main = document.querySelector("#main-portfolio");
+
+    if (!footer || !main) return;
+
+    function updateFooter() {
+        footer.hidden = main.hidden;
+    }
+
+    const observer = new MutationObserver(updateFooter);
+
+    observer.observe(main, {
+        attributes: true,
+        attributeFilter: ["hidden"]
+    });
+
+    updateFooter();
+})();
+;(() => {
+    document.querySelectorAll("#site-footer a[href^='#']")
+        .forEach(link => {
+            link.addEventListener("click", e => {
+                const target = link.getAttribute("href");
+
+                const navLink = document.querySelector(
+                    `.portfolio-nav a[href="${target}"]`
+                );
+
+                if (navLink) {
+                    e.preventDefault();
+                    e.stopImmediatePropagation();
+                    navLink.click();
+
+                    window.scrollTo({
+                        top: 0,
+                        behavior: "smooth"
+                    });
+                }
+            }, true);
+        });
+})();
