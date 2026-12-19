@@ -552,3 +552,191 @@ document.querySelectorAll(".work-card").forEach(card => {
 
     });
 });
+;(() => {
+    const originalCat = document.querySelector(".interactive-cat");
+    const contactInfo = document.querySelector(".contact-info");
+
+    if (!originalCat || !contactInfo) return;
+
+    const contactCat = originalCat.cloneNode(true);
+    contactCat.classList.add("contact-cat");
+
+    contactInfo.appendChild(contactCat);
+})();
+;(() => {
+    const cat = document.querySelector(".contact-cat");
+    if (!cat) return;
+
+    const svg = cat.querySelector("svg");
+
+    document.addEventListener("pointermove", e => {
+        if (!cat.getClientRects().length) return;
+
+        const matrix = svg.getScreenCTM();
+        if (!matrix) return;
+
+        const point = new DOMPoint(e.clientX, e.clientY)
+            .matrixTransform(matrix.inverse());
+
+        cat.querySelectorAll(".cat-pupil").forEach(pupil => {
+            const x = point.x - Number(pupil.getAttribute("cx"));
+            const y = point.y - Number(pupil.getAttribute("cy"));
+            const angle = Math.atan2(y, x);
+
+            pupil.style.transform = `translate(
+                ${Math.cos(angle) * 4}px,
+                ${Math.sin(angle) * 6}px
+            )`;
+        });
+    });
+
+    setInterval(() => {
+        if (!cat.getClientRects().length) return;
+
+        cat.querySelectorAll("ellipse, .cat-pupil")
+            .forEach(eye => {
+                eye.animate([
+                    { scale: "1 1" },
+                    { scale: "1 0.05" },
+                    { scale: "1 1" }
+                ], {
+                    duration: 220
+                });
+            });
+    }, 3500);
+})();
+;(() => {
+    const main = document.querySelector("#main-portfolio");
+    const hero = document.querySelector(".portfolio-hero");
+    const about = document.querySelector("#about");
+    const work = document.querySelector("#work");
+    const contact = document.querySelector("#contact");
+
+    document.querySelectorAll('a[href="#contact"]')
+        .forEach(link => {
+            link.addEventListener("click", e => {
+                e.preventDefault();
+
+                hero.hidden = true;
+                about.hidden = true;
+                work.hidden = true;
+                contact.hidden = false;
+
+                main.classList.add("about-active");
+
+                document.querySelectorAll(".portfolio-nav a")
+                    .forEach(a => {
+                        a.classList.toggle(
+                            "active",
+                            a.getAttribute("href") === "#contact"
+                        );
+                    });
+
+                window.scrollTo(0, 0);
+
+                contact.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(40px)",
+                        filter: "blur(15px)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0)",
+                        filter: "blur(0)"
+                    }
+                ], {
+                    duration: 900,
+                    easing: "cubic-bezier(.16,1,.3,1)"
+                });
+            });
+        });
+
+    document.querySelectorAll(
+        'a[href="#main-portfolio"], a[href="#about"], a[href="#work"]'
+    ).forEach(link => {
+        link.addEventListener("click", () => {
+            contact.hidden = true;
+        });
+    });
+})();
+
+;(() => {
+    const form = document.querySelector("#contact-form");
+    const status = document.querySelector("#form-status");
+
+    if (!form || !status) return;
+
+    const button = form.querySelector("button[type='submit']");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        button.disabled = true;
+        status.textContent = "Sending your message...";
+        status.style.color = "#40dcff";
+
+        try {
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "Accept": "application/json"
+                }
+            });
+
+            if (response.ok) {
+                status.textContent =
+                    "Message sent successfully! Thank you ♡";
+
+                status.style.color = "#caff35";
+
+                form.reset();
+const happyCat = document.querySelector(".contact-cat");
+
+if (happyCat) {
+    for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+            const heart = document.createElement("span");
+            heart.className = "cat-heart";
+            heart.textContent = "♥";
+
+            heart.style.setProperty(
+                "--x",
+                `${Math.random() * 160 - 80}px`
+            );
+
+            happyCat.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 1500);
+        }, i * 100);
+    }
+}
+                const cat = document.querySelector(".contact-cat");
+
+                if (cat) {
+                    cat.animate([
+                        { transform: "translateY(0)" },
+                        { transform: "translateY(-25px) rotate(-10deg)" },
+                        { transform: "translateY(0)" },
+                        { transform: "translateY(-15px) rotate(10deg)" },
+                        { transform: "translateY(0)" }
+                    ], {
+                        duration: 900
+                    });
+                }
+
+            } else {
+                status.textContent = "Something went wrong. Try again.";
+                status.style.color = "#ff39b8";
+            }
+
+        } catch (error) {
+            status.textContent = "Connection error. Please try again.";
+            status.style.color = "#ff39b8";
+
+        } finally {
+            button.disabled = false;
+        }
+    });
+})();
