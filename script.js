@@ -425,3 +425,130 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
             });
     }, 3500);
 })();
+;(() => {
+    const main = document.querySelector("#main-portfolio");
+    const hero = document.querySelector(".portfolio-hero");
+    const about = document.querySelector("#about");
+    const work = document.querySelector("#work");
+
+    function showWork(e) {
+        e.preventDefault();
+
+        hero.hidden = true;
+        about.hidden = true;
+        work.hidden = false;
+
+        main.classList.add("about-active");
+
+        document.querySelectorAll(".portfolio-nav a")
+            .forEach(link => {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#work"
+                );
+            });
+
+        window.scrollTo(0, 0);
+
+        document.querySelectorAll(".work-card")
+            .forEach((card, index) => {
+                card.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(70px) rotateX(35deg) scale(.8)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0) rotateX(0) scale(1)"
+                    }
+                ], {
+                    duration: 850,
+                    delay: index * 100,
+                    easing: "cubic-bezier(.16,1,.3,1)",
+                    fill: "backwards"
+                });
+            });
+    }
+
+    document.querySelectorAll('a[href="#work"]')
+        .forEach(link => {
+            link.addEventListener("click", showWork);
+        });
+
+    document.querySelectorAll(
+        'a[href="#main-portfolio"], a[href="#about"]'
+    ).forEach(link => {
+        link.addEventListener("click", () => {
+            work.hidden = true;
+        });
+    });
+})();
+document.querySelectorAll(".work-card").forEach(card => {
+
+    card.addEventListener("pointermove", e => {
+        const rect = card.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left) / rect.width;
+        const y = (e.clientY - rect.top) / rect.height;
+
+        const rotateX = (0.5 - y) * 25;
+        const rotateY = (x - 0.5) * 25;
+
+        card.style.transform = `
+            perspective(700px)
+            rotateX(${rotateX}deg)
+            rotateY(${rotateY}deg)
+            translateY(-8px)
+            scale(1.06)
+        `;
+    });
+
+    card.addEventListener("pointerleave", () => {
+        card.style.transform = "";
+    });
+
+});
+document.querySelectorAll(".work-card").forEach(card => {
+    card.addEventListener("click", () => {
+
+        const rect = card.getBoundingClientRect();
+        const portal = card.cloneNode(true);
+
+        Object.assign(portal.style, {
+            position: "fixed",
+            top: rect.top + "px",
+            left: rect.left + "px",
+            width: rect.width + "px",
+            height: rect.height + "px",
+            zIndex: "99999",
+            margin: "0",
+            pointerEvents: "none"
+        });
+
+        document.body.appendChild(portal);
+
+        portal.animate([
+            {
+                transform: "scale(1)",
+                opacity: 1
+            },
+            {
+                transform: "scale(3)",
+                filter: "brightness(2)",
+                opacity: 1
+            },
+            {
+                transform: "scale(15)",
+                filter: "blur(20px)",
+                opacity: 0
+            }
+        ], {
+            duration: 1100,
+            easing: "cubic-bezier(.7,0,.2,1)",
+            fill: "forwards"
+        }).onfinish = () => {
+            portal.remove();
+        };
+
+    });
+});
