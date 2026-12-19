@@ -28,8 +28,37 @@ function loading(now) {
 
 requestAnimationFrame(loading);
 function enterPortfolio() {
-    document.querySelector(".welcome-scene")
-        .classList.add("entering");
+    const welcome = document.getElementById("home");
+    const scene = document.querySelector(".welcome-scene");
+    const portfolio = document.getElementById("main-portfolio");
+
+    if (!welcome || !scene || !portfolio) return;
+
+    scene.classList.add("entering");
+
+    setTimeout(() => {
+        welcome.style.display = "none";
+        portfolio.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        portfolio.animate([
+            {
+                opacity: 0,
+                transform: "scale(1.15)",
+                filter: "blur(20px)"
+            },
+            {
+                opacity: 1,
+                transform: "scale(1)",
+                filter: "blur(0px)"
+            }
+        ], {
+            duration: 1200,
+            easing: "cubic-bezier(.16,1,.3,1)"
+        });
+
+    }, 1000);
 }
 
 ;(() => {
@@ -137,3 +166,112 @@ function enterPortfolio() {
 
     animate();
 })();
+/* ===== SCREEN 03 — INTERACTIONS ===== */
+
+;(() => {
+    const screen = document.querySelector("#main-portfolio");
+    const visual = document.querySelector(".hero-visual");
+    const sculpture = document.querySelector(".hero-sculpture");
+
+    if (!screen || !visual || !sculpture) return;
+
+    // 3D Mouse Interaction
+
+    visual.addEventListener("pointermove", (e) => {
+        const rect = visual.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left - rect.width / 2) / 12;
+        const y = (e.clientY - rect.top - rect.height / 2) / 12;
+
+        sculpture.style.rotate = `y ${x}deg`;
+        sculpture.style.translate = `${x}px ${y}px`;
+    });
+
+    visual.addEventListener("pointerleave", () => {
+        sculpture.style.rotate = "y 0deg";
+        sculpture.style.translate = "0px 0px";
+    });
+
+    sculpture.style.transition = "rotate 0.3s, translate 0.3s";
+
+    // Interactive Typography
+
+    screen.querySelectorAll(".hero-title span").forEach(word => {
+        word.addEventListener("pointerenter", () => {
+            word.animate([
+                { scale: "1", rotate: "0deg" },
+                { scale: "1.12", rotate: "-4deg" },
+                { scale: "0.95", rotate: "2deg" },
+                { scale: "1", rotate: "0deg" }
+            ], {
+                duration: 600,
+                easing: "ease-out"
+            });
+        });
+    });
+
+    // Magnetic Buttons
+
+    screen.querySelectorAll(".explore-btn, .talk-btn").forEach(btn => {
+        btn.style.display = "inline-block";
+
+        btn.addEventListener("pointermove", (e) => {
+            const rect = btn.getBoundingClientRect();
+
+            const x = e.clientX - rect.left - rect.width / 2;
+            const y = e.clientY - rect.top - rect.height / 2;
+
+            btn.style.translate = `${x * 0.25}px ${y * 0.35}px`;
+        });
+
+        btn.addEventListener("pointerleave", () => {
+            btn.style.translate = "0px 0px";
+        });
+    });
+
+    // Interactive Stickers
+
+    screen.querySelectorAll(".sticker").forEach(sticker => {
+        sticker.addEventListener("click", () => {
+            sticker.animate([
+                { rotate: "0deg", scale: "1" },
+                { rotate: "180deg", scale: "1.3" },
+                { rotate: "360deg", scale: "1" }
+            ], {
+                duration: 800,
+                easing: "cubic-bezier(.2,.8,.2,1)"
+            });
+        });
+    });
+
+    // Interactive Background
+
+    screen.addEventListener("pointermove", (e) => {
+        const rect = screen.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        screen.style.background = `
+            radial-gradient(
+                circle at ${x}px ${y}px,
+                #ff39b820,
+                transparent 35%
+            ),
+            radial-gradient(
+                ellipse at 75% 50%,
+                #252136,
+                #12121c 70%
+            )
+        `;
+    });
+
+})();
+document.querySelectorAll(".hero-title > span").forEach((word) => {
+    const text = word.textContent.trim();
+
+    word.setAttribute("aria-label", text);
+
+    word.innerHTML = [...text].map((letter, i) =>
+        `<span class="letter" style="--i:${i}" aria-hidden="true">${letter}</span>`
+    ).join("");
+});
