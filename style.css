@@ -342,3 +342,78 @@ body {
     width: 65%;
     height: 65%;
 }
+.welcome-content {
+    width: 28vw;
+    max-width: 380px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(22px, 3.2vw, 52px);
+    letter-spacing: -1px;
+}
+
+.welcome-content h2 {
+    font-size: clamp(18px, 2.5vw, 40px);
+}
+
+.eyebrow {
+    font-size: 9px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 11px;
+    margin: 10px 0 18px;
+}
+
+.enter-btn {
+    padding: 10px 22px;
+    font-size: 11px;
+}
+.cursor-spark {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    font-size: 22px;
+    text-shadow: 0 0 8px currentColor,
+                 0 0 18px currentColor;
+    animation: sparkFly 0.7s ease-out forwards;
+}
+
+@keyframes sparkFly {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(var(--x), var(--y))
+                   rotate(180deg) scale(0);
+    }
+}
+
+.neon-ripple {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #caff35;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 10000;
+    box-shadow: 0 0 20px #ff39c9,
+                0 0 40px #52e8ff;
+    animation: rippleExpand 0.8s ease-out forwards;
+}
+
+@keyframes rippleExpand {
+    from {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+
+    to {
+        transform: translate(-50%, -50%) scale(10);
+        opacity: 0;
+    }
+}
