@@ -381,3 +381,47 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
         showScreen(true);
     });
 })();
+;(() => {
+    const cat = document.querySelector(".interactive-cat");
+    if (!cat) return;
+
+    const svg = cat.querySelector("svg");
+    const pupils = cat.querySelectorAll(".cat-pupil");
+
+    document.addEventListener("pointermove", (e) => {
+        if (!cat.getClientRects().length) return;
+
+        const matrix = svg.getScreenCTM();
+        if (!matrix) return;
+
+        const point = new DOMPoint(e.clientX, e.clientY)
+            .matrixTransform(matrix.inverse());
+
+        pupils.forEach(pupil => {
+            const x = point.x - Number(pupil.getAttribute("cx"));
+            const y = point.y - Number(pupil.getAttribute("cy"));
+
+            const angle = Math.atan2(y, x);
+
+            pupil.style.transform = `translate(
+                ${Math.cos(angle) * 4}px,
+                ${Math.sin(angle) * 6}px
+            )`;
+        });
+    });
+
+    setInterval(() => {
+        if (!cat.getClientRects().length) return;
+
+        cat.querySelectorAll("ellipse, .cat-pupil")
+            .forEach(eye => {
+                eye.animate([
+                    { scale: "1 1" },
+                    { scale: "1 0.05" },
+                    { scale: "1 1" }
+                ], {
+                    duration: 220
+                });
+            });
+    }, 3500);
+})();

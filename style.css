@@ -1128,3 +1128,117 @@ html {
 .about-layout {
     min-height: 85vh;
 }
+.about-section {
+    height: 90vh;
+    min-height: 0;
+    padding: 0 5%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.about-layout {
+    height: 100%;
+    min-height: 0;
+    grid-template-columns: 45% 55%;
+}
+
+.about-title {
+    font-size: clamp(40px, 5.5vw, 90px);
+}
+
+.about-label {
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.about-description {
+    font-size: 14px;
+    max-width: 420px;
+}
+
+.about-visual {
+    height: 100%;
+    min-height: 0;
+    align-items: flex-end;
+}
+
+.character-wrapper {
+    width: auto;
+    height: 92%;
+    aspect-ratio: 1056 / 1410;
+    max-width: 90%;
+}
+
+.maram-character {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.about-orbit {
+    inset: auto;
+    top: 50%;
+    left: 50%;
+    width: 85%;
+    height: 55%;
+}
+
+.about-sticker {
+    font-size: 16px;
+    padding: 14px 24px;
+}
+
+.about-visual {
+    background-image:
+        linear-gradient(#ffffff05 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff05 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+.tracking-eye {
+    display: none !important;
+}
+.interactive-cat {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 115px;
+    z-index: 10;
+    cursor: pointer;
+}
+
+.interactive-cat svg {
+    width: 100%;
+    display: block;
+    overflow: visible;
+}
+
+.cat-pupil {
+    transition: transform 0.1s ease-out;
+}
+
+.interactive-cat:hover {
+    filter: drop-shadow(0 0 8px #ff39b8);
+}
+
+.about-text {
+    padding-bottom: 110px;
+}
+#main-portfolio.about-active .portfolio-hero {
+    display: none !important;
+}
+
+#main-portfolio.about-active {
+    height: 10vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#about:not([hidden]) {
+    height: 90vh;
+    min-height: 0;
+    overflow: hidden;
+}
+
+#about[hidden] {
+    display: none !important;
+}
