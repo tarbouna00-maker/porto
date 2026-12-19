@@ -137,3 +137,178 @@ body {
 #home {
     min-height: 100vh;
 }
+#home {
+    background: radial-gradient(ellipse at center, #211e30, #12121c 75%);
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+.intro-header {
+    position: relative;
+    z-index: 10;
+    margin: 0 5%;
+    height: 10vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ffffff15;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.brand img {
+    width: 45px;
+}
+
+.brand strong {
+    display: block;
+    font-size: 13px;
+}
+
+.brand small {
+    font-size: 8px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
+.skip {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+
+.welcome-scene {
+    height: 90vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1200px;
+    transition: transform 1.2s ease, opacity 1.2s ease;
+}
+
+.chrome-portal {
+    position: absolute;
+    width: min(75vw, 1050px);
+    height: 85%;
+    object-fit: contain;
+    z-index: 2;
+    pointer-events: none;
+    animation: portalFloat 6s ease-in-out infinite;
+}
+
+@keyframes portalFloat {
+    0%, 100% {
+        transform: translateY(0) rotateY(-5deg);
+    }
+    50% {
+        transform: translateY(-12px) rotateY(5deg);
+    }
+}
+
+.welcome-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+}
+
+.eyebrow {
+    color: #caff35;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.welcome-content h1 {
+    font-size: clamp(40px, 7vw, 110px);
+    letter-spacing: -3px;
+    line-height: 1;
+}
+
+.welcome-content h2 {
+    color: #ff45bc;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: normal;
+    font-size: clamp(30px, 5vw, 75px);
+    margin: 8px 0;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #aaa;
+    margin: 15px 0 25px;
+}
+
+.enter-btn {
+    background: #caff35;
+    color: #12121c;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.enter-btn span {
+    margin-left: 20px;
+    font-size: 18px;
+}
+
+.enter-btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 30px #caff3570;
+}
+
+.orbit {
+    position: absolute;
+    width: 85%;
+    height: 70%;
+    border: 2px solid;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.orbit-green {
+    color: #caff35;
+    box-shadow: 0 0 12px #caff3560;
+    animation: orbitGreen 12s ease-in-out infinite alternate;
+}
+
+.orbit-pink {
+    color: #ff45bc;
+    animation: orbitPink 15s ease-in-out infinite alternate;
+}
+
+.orbit-blue {
+    color: #52e8ff;
+    border-width: 1px;
+    animation: orbitBlue 18s ease-in-out infinite alternate;
+}
+
+@keyframes orbitGreen {
+    from { transform: rotate(-18deg); }
+    to { transform: rotate(-30deg); }
+}
+
+@keyframes orbitPink {
+    from { transform: rotate(20deg); }
+    to { transform: rotate(35deg); }
+}
+
+@keyframes orbitBlue {
+    from { transform: rotate(45deg); }
+    to { transform: rotate(60deg); }
+}
+
+.welcome-scene.entering {
+    transform: scale(5);
+    opacity: 0;
+}
