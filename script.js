@@ -782,3 +782,119 @@ if (happyCat) {
             }, true);
         });
 })();
+;(() => {
+    const cards = [...document.querySelectorAll(".brand-card")];
+    const title = document.getElementById("brand-title");
+    const subtitle = document.getElementById("brand-subtitle");
+    const prev = document.getElementById("brand-prev");
+    const next = document.getElementById("brand-next");
+
+    if (!cards.length) return;
+
+    let current = 0;
+
+    const titles = [
+        ["BRAND", "identity"],
+        ["BRAND", "identity"],
+        ["BRAND", "identity"],
+        ["TYPE", "exploration"],
+        ["TYPE", "exploration"],
+        ["EDITORIAL", "& print"]
+    ];
+
+    const colors = [
+        "#caff35",
+        "#ff39b8",
+        "#40dcff",
+        "#a78bfa",
+        "#ff39b8",
+        "#40dcff"
+    ];
+
+    function updateCards() {
+        cards.forEach((card, i) => {
+            const position =
+                (i - current + cards.length) % cards.length;
+
+            const rotation = [0, -12, 12, -8, 8, -4][position];
+            const offset = [0, -65, 65, -35, 35, 0][position];
+
+            card.style.zIndex = cards.length - position;
+
+            card.style.transform = `
+                translateX(${offset}px)
+                translateZ(${-position * 45}px)
+                rotate(${rotation}deg)
+                scale(${1 - position * 0.025})
+            `;
+
+            card.style.opacity = position === 0 ? "1" : "0.65";
+            card.style.borderColor = colors[position];
+        });
+
+        title.textContent = titles[current][0];
+        subtitle.textContent = titles[current][1];
+
+        prev.style.visibility = current === 0 ? "hidden" : "visible";
+        next.style.visibility =
+            current === cards.length - 1 ? "hidden" : "visible";
+    }
+
+    next.addEventListener("click", () => {
+        if (current < cards.length - 1) {
+            current++;
+            updateCards();
+        }
+    });
+
+    prev.addEventListener("click", () => {
+        if (current > 0) {
+            current--;
+            updateCards();
+        }
+    });
+
+    updateCards();
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const work = document.getElementById("work");
+    const open = document.getElementById("open-brand-projects");
+    const back = brand.querySelector(".back-projects");
+
+    open.addEventListener("click", () => {
+        work.hidden = true;
+        brand.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        brand.animate([
+            { opacity: 0, transform: "translateY(40px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    back.addEventListener("click", (e) => {
+        e.preventDefault();
+        brand.hidden = true;
+        work.hidden = false;
+        window.scrollTo(0, 0);
+    });
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            brand.hidden = true;
+        });
+    });
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const work = document.getElementById("work");
+
+    if (brand && work) {
+        work.after(brand);
+    }
+})();

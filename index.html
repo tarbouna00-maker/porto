@@ -306,7 +306,7 @@
 
     <div class="work-grid">
 
-        <button class="work-card" style="--accent:#ff39b8">
+        <button id="open-brand-projects" class="work-card" style="--accent:#ff39b8">
             <span>Brand<br><b>Identity</b></span>
             <i>✳</i><small>+</small>
         </button>
@@ -512,6 +512,44 @@
 
 </footer>
 <script src="script.js"></script>
+<section id="brand-projects" class="brand-projects" hidden>
 
+    <div class="brand-heading">
+        <h2>
+            <span id="brand-title">BRAND</span>
+            <em id="brand-subtitle">identity</em>
+        </h2>
+
+        <a href="#work" class="back-projects">
+            <span>←</span> All Projects
+        </a>
+    </div>
+
+    <div class="brand-stage">
+
+        <div class="brand-orbit orbit-pink"></div>
+        <div class="brand-orbit orbit-cyan"></div>
+        <div class="brand-orbit orbit-lime"></div>
+
+        <button id="brand-prev" class="brand-arrow prev">←</button>
+
+        <div class="brand-stack">
+            <img class="brand-card" src="assets/1.png" alt="Fruvia">
+            <img class="brand-card" src="assets/2.png" alt="Nefertari">
+            <img class="brand-card" src="assets/3.png" alt="Istanbul Modern">
+            <img class="brand-card" src="assets/4.png" alt="Conceptual Lettering">
+            <img class="brand-card" src="assets/5.png" alt="Logo Design">
+            <img class="brand-card" src="assets/6.png" alt="PUBG">
+        </div>
+
+        <button id="brand-next" class="brand-arrow next">→</button>
+
+    </div>
+
+    <button id="view-brand-project" class="brand-view">
+        View project ↗
+    </button>
+
+</section>
 </body>
 </html>
