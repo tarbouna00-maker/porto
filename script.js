@@ -177,20 +177,20 @@ function enterPortfolio() {
 
     // 3D Mouse Interaction
 
-    visual.addEventListener("pointermove", (e) => {
-        const rect = visual.getBoundingClientRect();
+  document.addEventListener("pointermove", e => {
 
-        const x = (e.clientX - rect.left - rect.width / 2) / 12;
-        const y = (e.clientY - rect.top - rect.height / 2) / 12;
+    const x = (e.clientX / innerWidth - 0.5) * 60;
+    const y = (e.clientY / innerHeight - 0.5) * 60;
 
-        sculpture.style.rotate = `y ${x}deg`;
-        sculpture.style.translate = `${x}px ${y}px`;
-    });
+    sculpture.style.rotate = `y ${x}deg`;
+    sculpture.style.translate = `${x}px ${y}px`;
 
-    visual.addEventListener("pointerleave", () => {
-        sculpture.style.rotate = "y 0deg";
-        sculpture.style.translate = "0px 0px";
-    });
+});
+
+document.addEventListener("pointerleave", () => {
+    sculpture.style.rotate = "y 0deg";
+    sculpture.style.translate = "0px 0px";
+});
 
     sculpture.style.transition = "rotate 0.3s, translate 0.3s";
 
@@ -349,7 +349,7 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
 
         homeLink.classList.toggle("active", !isAbout);
         aboutLink.classList.toggle("active", isAbout);
-
+document.querySelector('.portfolio-nav a[href="#work"]')?.classList.remove("active");
         window.scrollTo({ top: 0, behavior: "instant" });
 
         const screen = isAbout ? about : hero;
@@ -409,21 +409,6 @@ document.querySelectorAll(".hero-title > span").forEach((word) => {
             )`;
         });
     });
-
-    setInterval(() => {
-        if (!cat.getClientRects().length) return;
-
-        cat.querySelectorAll("ellipse, .cat-pupil")
-            .forEach(eye => {
-                eye.animate([
-                    { scale: "1 1" },
-                    { scale: "1 0.05" },
-                    { scale: "1 1" }
-                ], {
-                    duration: 220
-                });
-            });
-    }, 3500);
 })();
 ;(() => {
     const main = document.querySelector("#main-portfolio");
@@ -746,11 +731,10 @@ if (happyCat) {
 
     if (!footer || !main) return;
 
-    function updateFooter() {
-      footer.hidden = main.hidden ||
-    document.getElementById("lettering-project")?.hidden === false;
-    }
-
+   function updateFooter() {
+    const lettering = document.getElementById("lettering-project");
+    footer.hidden = main.hidden && !(lettering && !lettering.hidden);
+}
     const observer = new MutationObserver(updateFooter);
 
     observer.observe(main, {
@@ -1834,4 +1818,730 @@ if (lettering) {
 
     project.querySelectorAll(".fruvia-item")
         .forEach(item => observer.observe(item));
+})();
+;(() => {
+  const gallery = document.getElementById("logo-design-gallery");
+  if (!gallery) return;
+
+  const image = (n, caption) => `
+    <figure>
+      <img src="assets/5/logo design${String(n).padStart(2, "0")}.png"
+           alt="${caption}" loading="lazy">
+      <figcaption>${caption}</figcaption>
+    </figure>
+  `;
+
+  const row = (title, description, numbers) => `
+    <div class="logo-study">
+      <h3>${title}</h3>
+      <p>${description}</p>
+      <div class="logo-grid">
+        ${image(numbers[0], "Color version")}
+        ${image(numbers[1], "Grayscale version")}
+        ${image(numbers[2], "Black & white version")}
+      </div>
+    </div>
+  `;
+
+  gallery.innerHTML = `
+    <section class="logo-study">
+      <h2>Personal identity</h2>
+      <p>Arabic Kufi lettering transforms my name into compact, geometrically structured marks.</p>
+
+      <div class="logo-grid two">
+        ${image(25, "Original hand-drawn geometric explorations")}
+
+        <div class="logo-info">
+          <h3>Kufi construction</h3>
+          <p>The squared letterforms use straight strokes, shared edges and deliberate negative space.</p>
+          <h4>Primary color</h4>
+          <div class="logo-swatch" style="background:#A00D0D"></div>
+          <span>#A00D0D</span>
+        </div>
+      </div>
+    </section>
+
+    ${row(
+      "Compact square composition",
+      "A compact arrangement emphasizing structure and visual unity.",
+      [24, 23, 22]
+    )}
+
+    ${row(
+      "Vertical composition",
+      "A tall arrangement creates a narrow, rhythmic mark.",
+      [21, 20, 19]
+    )}
+
+    ${row(
+      "Asymmetric composition",
+      "The letterforms shift across the grid, creating a dynamic silhouette.",
+      [18, 17, 16]
+    )}
+
+    <section class="logo-study">
+      <h2>Gucci — concept redesign</h2>
+      <p>Independent academic exploration of luxury-fashion logo types; not an official Gucci identity.</p>
+
+      <div class="logo-grid two">
+        ${image(14, "Crown and G-form sketches")}
+        ${image(15, "Wordmark and monogram sketches")}
+      </div>
+
+      <div class="logo-info" style="margin-top:20px">
+        <h3>Visual direction</h3>
+        <p>Crown motifs suggest prestige, while abstract initials explore recognition through shape.</p>
+        <div class="logo-swatch" style="background:#070D40"></div>
+        <span>#070D40</span>
+      </div>
+    </section>
+
+    ${row(
+      "Crown + wordmark",
+      "The ornamental crown is paired with the brand name to form a combination mark.",
+      [13, 12, 11]
+    )}
+
+    ${row(
+      "Crown + initial",
+      "A crown sits above a simplified G, merging the initial with a prestige symbol.",
+      [10, 9, 8]
+    )}
+
+    ${row(
+      "Typographic wordmark",
+      "The brand name is interpreted through nested and overlapping letterforms.",
+      [7, 6, 5]
+    )}
+
+    ${row(
+      "Interlocking lettermark",
+      "Two mirrored G-inspired forms create a continuous, compact monogram.",
+      [4, 3, 2]
+    )}
+
+    <section class="logo-study">
+      <h2>Concept presentation</h2>
+    </section>
+  `;
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const project = document.getElementById("logo-design-project");
+    const view = document.getElementById("view-brand-project");
+    const footer = document.getElementById("site-footer");
+
+    if (!brand || !project || !view) return;
+
+    brand.after(project);
+
+    view.addEventListener("click", () => {
+        const fifthCard = brand.querySelectorAll(".brand-card")[4];
+
+        if (!fifthCard || fifthCard.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        project.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        project.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function backToBrand() {
+        project.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    project.querySelectorAll(
+        "#back-logo-design, #close-logo-design, .logo-design-return, .fruvia-return, .project-ending button"
+    ).forEach(button => {
+        button.addEventListener("click", backToBrand);
+    });
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            project.hidden = true;
+        });
+    });
+})();
+;(() => {
+    const gallery = document.getElementById("logo-design-gallery");
+    if (!gallery) return;
+
+    const image = (n, caption) => `
+        <figure>
+            <img src="assets/5/logo design${String(n).padStart(2, "0")}.png"
+                 alt="${caption}" loading="lazy">
+            <figcaption>${caption}</figcaption>
+        </figure>
+    `;
+
+    const row = (title, description, numbers) => `
+        <div class="logo-study">
+            <h3>${title}</h3>
+            <p>${description}</p>
+
+            <div class="logo-grid">
+                ${image(numbers[0], "Color version")}
+                ${image(numbers[1], "Grayscale version")}
+                ${image(numbers[2], "Black & white version")}
+            </div>
+        </div>
+    `;
+
+    gallery.innerHTML = `
+
+        <section class="logo-study">
+            <h2>Personal identity</h2>
+
+            <p>Arabic Kufi lettering transforms my name into compact, geometrically structured marks.</p>
+
+            <div class="logo-grid two kufi-grid">
+
+                ${image(25, "Original hand-drawn geometric explorations")}
+
+                <div class="logo-info">
+                    <h3>Kufi construction</h3>
+
+                    <p>
+                        The squared letterforms use straight strokes,
+                        shared edges and deliberate negative space.
+                        Three configurations explore different balances
+                        of width, height and density.
+                    </p>
+
+                    <h4>Primary color</h4>
+
+                    <div class="logo-swatch"
+                         style="background:#A00D0D"></div>
+
+                    <span>#A00D0D</span>
+                </div>
+
+            </div>
+        </section>
+
+        ${row(
+            "Compact square composition",
+            "A compact arrangement aligns the letters around a square silhouette.<br>Consistent horizontal strokes emphasize structure and visual unity.",
+            [24, 23, 22]
+        )}
+
+        ${row(
+            "Vertical composition",
+            "A tall arrangement stacks the letterforms to create a narrow, rhythmic mark.<br>The contrast between vertical and horizontal strokes gives it a distinctive profile.",
+            [21, 20, 19]
+        )}
+
+        ${row(
+            "Asymmetric composition",
+            "The letterforms shift across the grid, creating a stepped outline and negative space.<br>The geometry remains consistent while the overall silhouette becomes more dynamic.",
+            [18, 17, 16]
+        )}
+
+        <section class="logo-study">
+
+            <h2>Gucci — concept redesign</h2>
+
+            <p>Independent academic exploration of luxury-fashion logo types; not an official Gucci identity.</p>
+
+            <div class="logo-grid two">
+                ${image(14, "Crown and G-form sketches")}
+                ${image(15, "Wordmark and monogram sketches")}
+            </div>
+
+            <div class="logo-info logo-visual-direction">
+
+                <div>
+                    <h3>Visual direction</h3>
+
+                    <p>
+                        Crown motifs suggest prestige, while abstracted
+                        initials explore recognition through shape.<br>
+                        Deep navy is used as the primary color across
+                        the four proposals.
+                    </p>
+                </div>
+
+                <div>
+                    <div class="logo-swatch"
+                         style="background:#070D40"></div>
+
+                    <span>#070D40</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        ${row(
+            "Crown + wordmark",
+            "The ornamental crown is paired with the brand name to form a combination mark.<br>The symmetrical contour and small wordmark suggest a refined emblem.",
+            [13, 12, 11]
+        )}
+
+        ${row(
+            "Crown + initial",
+            "A crown sits above a simplified G, merging the initial with a prestige symbol.<br>The bold silhouette creates a concise, easily recognizable composition.",
+            [10, 9, 8]
+        )}
+
+        ${row(
+            "Typographic wordmark",
+            "The brand name is interpreted through nested and overlapping letterforms.<br>The compact composition makes the visual rhythm of the letters the main focus.",
+            [7, 6, 5]
+        )}
+
+        ${row(
+            "Interlocking lettermark",
+            "Two mirrored G-inspired forms create a continuous, compact monogram.<br>The curves and repeated geometry give the mark a strong visual relationship.",
+            [4, 3, 2]
+        )}
+    `;
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.animate([
+                {
+                    opacity: 0,
+                    transform: "translateY(40px) scale(.96)"
+                },
+                {
+                    opacity: 1,
+                    transform: "translateY(0) scale(1)"
+                }
+            ], {
+                duration: 850,
+                easing: "cubic-bezier(.16,1,.3,1)"
+            });
+
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: .15 });
+
+    gallery.querySelectorAll("figure, .logo-info")
+        .forEach(item => observer.observe(item));
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const project = document.getElementById("pubg-project");
+    const view = document.getElementById("view-brand-project");
+    const footer = document.getElementById("site-footer");
+
+    if (!brand || !project || !view) return;
+
+    brand.after(project);
+
+    view.addEventListener("click", () => {
+        const sixthCard = brand.querySelectorAll(".brand-card")[5];
+
+        if (!sixthCard || sixthCard.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        project.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        project.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function backToBrand() {
+        project.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    project.querySelectorAll(
+        "#back-pubg, #back-pubg-bottom"
+    ).forEach(button => {
+        button.addEventListener("click", backToBrand);
+    });
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            project.hidden = true;
+        });
+    });
+})();
+;(() => {
+    const card = document.getElementById("photography-card");
+    const error = document.getElementById("error-page");
+    const work = document.getElementById("work");
+    const footer = document.getElementById("site-footer");
+
+    if (!card || !error || !work) return;
+
+    // Nounou
+    const originalCat = document.querySelector(".interactive-cat svg");
+    const catBox = document.getElementById("error-cat");
+
+    if (originalCat && catBox) {
+        const cat = originalCat.cloneNode(true);
+
+        cat.querySelectorAll("[id]").forEach(el => {
+            el.removeAttribute("id");
+        });
+
+        catBox.appendChild(cat);
+
+        error.addEventListener("pointermove", e => {
+            const rect = catBox.getBoundingClientRect();
+            const x = (e.clientX - rect.left) / innerWidth;
+            const y = (e.clientY - rect.top) / innerHeight;
+
+            cat.style.translate = `${x * 8}px ${y * 8}px`;
+        });
+    }
+
+    // Space particles
+    const particles = error.querySelector(".error-particles");
+    const colors = ["#caff35", "#ff39b8", "#52e8ff"];
+
+    for (let i = 0; i < 30; i++) {
+        const star = document.createElement("span");
+
+        star.className = "error-particle";
+
+        star.style.setProperty("--x", `${Math.random() * 100 - 50}vw`);
+        star.style.setProperty("--y", `${Math.random() * 60 - 30}vh`);
+        star.style.setProperty("--c", colors[i % 3]);
+        star.style.setProperty("--delay", `${-Math.random() * 3}s`);
+
+        particles.appendChild(star);
+    }
+
+    // Comic error sound
+    function errorSound() {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) return;
+
+        const ctx = new Audio();
+        ctx.resume().catch(() => {});
+
+        [400, 220, 100].forEach((frequency, i) => {
+            const oscillator = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = ctx.currentTime + i * 0.12;
+
+            oscillator.type = "triangle";
+            oscillator.frequency.setValueAtTime(frequency, start);
+            oscillator.frequency.exponentialRampToValueAtTime(
+                frequency / 2, start + 0.16
+            );
+
+            gain.gain.setValueAtTime(0.08, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.18);
+
+            oscillator.connect(gain);
+            gain.connect(ctx.destination);
+
+            oscillator.start(start);
+            oscillator.stop(start + 0.2);
+        });
+
+        setTimeout(() => ctx.close(), 1000);
+    }
+
+    // Open error page
+    card.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        work.hidden = true;
+        error.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+        errorSound();
+
+        error.animate([
+            { opacity: 0, transform: "scale(0.92)" },
+            { opacity: 1, transform: "scale(1)" }
+        ], {
+            duration: 700,
+            easing: "ease-out"
+        });
+
+    }, true);
+
+    // Navigation
+    document.getElementById("error-home").onclick = () => {
+        error.hidden = true;
+        document.querySelector('.portfolio-nav a[href="#main-portfolio"]')?.click();
+    };
+
+    document.getElementById("error-work").onclick = () => {
+        error.hidden = true;
+        document.querySelector('.portfolio-nav a[href="#work"]')?.click();
+    };
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            error.hidden = true;
+        });
+    });
+
+})();
+;(() => {
+    const navbar = document.querySelector(".portfolio-nav");
+    const originalCat = document.querySelector(".interactive-cat svg");
+
+    if (!navbar || !originalCat) return;
+
+    const cat = originalCat.cloneNode(true);
+    const holder = document.createElement("div");
+
+    holder.className = "navbar-cat";
+
+    Object.assign(holder.style, {
+        position: "absolute",
+        left: "50%",
+        bottom: "0",
+        transform: "translateX(-50%)",
+        width: "100px",
+        pointerEvents: "none"
+    });
+
+    if (getComputedStyle(navbar).position === "static") {
+        navbar.style.position = "relative";
+    }
+
+    cat.style.width = "100%";
+    cat.style.display = "block";
+
+    const pupils = cat.querySelectorAll(".cat-pupil");
+
+    pupils.forEach(pupil => {
+        pupil.setAttribute("class", "navbar-cat-pupil");
+    });
+
+    holder.appendChild(cat);
+    navbar.appendChild(holder);
+
+    document.addEventListener("pointermove", e => {
+        const matrix = cat.getScreenCTM();
+        if (!matrix) return;
+
+        const point = new DOMPoint(e.clientX, e.clientY)
+            .matrixTransform(matrix.inverse());
+
+        pupils.forEach((pupil, i) => {
+            const cx = i === 0 ? 57 : 103;
+            const angle = Math.atan2(point.y - 67, point.x - cx);
+
+            pupil.setAttribute("cx", cx + Math.cos(angle) * 3.5);
+            pupil.setAttribute("cy", 67 + Math.sin(angle) * 5);
+        });
+    });
+})();
+;(() => {
+    const packaging = document.getElementById("packaging-projects");
+    const work = document.getElementById("work");
+    const footer = document.getElementById("site-footer");
+
+    const button = [...document.querySelectorAll(".work-card")]
+        .find(card => /packaging/i.test(card.textContent));
+
+    if (!button || !packaging || !work) return;
+
+    const card = packaging.querySelector(".pack-card");
+
+    button.addEventListener("click", e => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        work.hidden = true;
+        packaging.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+    }, true);
+
+    document.addEventListener("pointermove", e => {
+        if (packaging.hidden) return;
+
+        const x = (e.clientX / innerWidth - 0.5) * 2;
+        const y = (e.clientY / innerHeight - 0.5) * 2;
+
+        card.style.setProperty("--pack-x", `${-y * 10}deg`);
+        card.style.setProperty("--pack-y", `${x * 12}deg`);
+    });
+
+    document.getElementById("back-packaging").onclick = () => {
+        packaging.hidden = true;
+        work.hidden = false;
+        window.scrollTo(0, 0);
+    };
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            packaging.hidden = true;
+        });
+    });
+})();
+;(() => {
+
+    const packaging = document.getElementById("packaging-projects");
+    const project = document.getElementById("nescafe-project");
+    const view = document.getElementById("view-nescafe");
+    const footer = document.getElementById("site-footer");
+
+    if (!packaging || !project || !view) return;
+
+    packaging.after(project);
+
+    // OPEN PROJECT
+
+    view.addEventListener("click", (e) => {
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        packaging.hidden = true;
+        project.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            project.animate([
+                { opacity: 0, transform: "translateY(30px)" },
+                { opacity: 1, transform: "translateY(0)" }
+            ], {
+                duration: 700,
+                easing: "ease-out"
+            });
+        }
+
+    }, true);
+
+    // BACK TO PACKAGING
+
+    function backToPackaging() {
+
+        project.hidden = true;
+        packaging.hidden = false;
+
+        window.scrollTo(0, 0);
+
+    }
+
+    document.getElementById("back-nescafe")
+        .addEventListener("click", backToPackaging);
+
+    document.getElementById("close-nescafe")
+        .addEventListener("click", backToPackaging);
+
+    // NAVIGATION
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+                project.hidden = true;
+            }, true);
+
+        });
+
+    // 3D IMAGE HOVER
+
+    const visual = project.querySelector(".nc-visual");
+    const image = visual.querySelector("img");
+
+    visual.addEventListener("pointermove", (e) => {
+
+        const rect = visual.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+        image.style.setProperty("--nc-x", `${-y * 20}deg`);
+        image.style.setProperty("--nc-y", `${x * 25}deg`);
+
+    });
+
+    visual.addEventListener("pointerleave", () => {
+
+        image.style.setProperty("--nc-x", "0deg");
+        image.style.setProperty("--nc-y", "0deg");
+
+    });
+
+})();
+/* BACKGROUND MUSIC */
+
+document.addEventListener("click", function () {
+    const music = document.getElementById("bgMusic");
+
+    if (!music) return;
+
+    music.volume = 0.5;
+    music.play().catch(console.error);
+}, { once: true, capture: true });
+
+
+/* CLICK SOUND */
+
+const clickAudio = new (
+    window.AudioContext || window.webkitAudioContext
+)();
+
+document.addEventListener("click", (e) => {
+
+    if (!e.target.closest("button, a, [role='button'], .btn")) return;
+
+    clickAudio.resume();
+
+    const sound = clickAudio.createOscillator();
+    const volume = clickAudio.createGain();
+    const now = clickAudio.currentTime;
+
+    sound.type = "sine";
+
+    sound.frequency.setValueAtTime(850, now);
+    sound.frequency.exponentialRampToValueAtTime(250, now + 0.15);
+
+    volume.gain.setValueAtTime(0.3, now);
+    volume.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+    sound.connect(volume);
+    volume.connect(clickAudio.destination);
+
+    sound.start(now);
+    sound.stop(now + 0.2);
+
+}, true);
+(() => {
+    const music = document.getElementById("bgMusic");
+    const toggle = document.getElementById("musicToggle");
+
+    toggle.addEventListener("click", () => {
+        music.muted = !music.muted;
+        toggle.textContent = music.muted ? "🔇" : "🔊";
+        toggle.setAttribute("aria-label",
+            music.muted ? "Unmute music" : "Mute music");
+    });
 })();
