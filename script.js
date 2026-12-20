@@ -1208,7 +1208,7 @@ if (happyCat) {
     ];
 
     gallery.innerHTML = groups.map(group => `
-        <section class="fruvia-group nefertari-group">
+        <section class="fruvia-group nefertari-group ${group.title === "Creative direction" ? "creative-direction" : ""}">
 
             <h2>${group.title}</h2>
 

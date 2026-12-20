@@ -2474,3 +2474,22 @@ html {
         align-items: flex-start;
     }
 }
+#nefertari-gallery .creative-direction {
+    background: #24212e !important;
+    border: 1px solid #ffffff20 !important;
+    border-radius: 12px;
+    padding: 25px !important;
+    margin: 0 !important;
+}
+
+#nefertari-gallery .creative-direction h2 {
+    color: #c9a66b !important;
+    font-size: 22px !important;
+    margin: 0 0 12px !important;
+}
+
+#nefertari-gallery .creative-direction p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 !important;
+}
