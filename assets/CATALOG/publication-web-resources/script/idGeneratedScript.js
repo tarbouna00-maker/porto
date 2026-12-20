@@ -239,7 +239,11 @@ event.stopPropagation();
 event.preventDefault();
 }
 async function goToDestination(ref) {
-window.location.href = ref;
+    if (/^https?:\/\//i.test(ref)) {
+        window.open(ref, "_blank", "noopener,noreferrer");
+    } else {
+        window.location.href = ref;
+    }
 }
 function handleMediaInMSOState(element) {
 /*This function is used to stop playing media present in current state when we move from current state to another state.*/
