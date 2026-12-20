@@ -2789,3 +2789,6 @@ html {
         height: 65vh;
     }
 }
+#open-istanbul-catalog {
+    display: none !important;
+}

@@ -11,5 +11,38 @@
 		<iframe id="dummyIFrame" class="dummyFrameClass">		</iframe>
 		<div class="prev" onclick="showPreviousPage()">		&#10094;		</div>
 		<div class="next" onclick="showNextPage()">		&#10095;		</div>
+	<script>
+const catalogFrame = document.getElementById("contentIFrame");
+
+function fitCatalog() {
+    const doc = catalogFrame.contentDocument;
+    if (!doc || !doc.body) return;
+
+    const page = doc.body;
+    const w = parseFloat(page.style.width) || 842;
+    const h = parseFloat(page.style.height) || 595;
+
+    const scale = Math.min(
+        window.innerWidth / w,
+        window.innerHeight / h
+    );
+
+    Object.assign(catalogFrame.style, {
+        width: w + "px",
+        height: h + "px",
+        left: "50%",
+        top: "50%",
+        transform: `translate(-50%, -50%) scale(${scale})`,
+        transformOrigin: "center"
+    });
+
+    doc.documentElement.style.overflow = "hidden";
+    page.style.overflow = "hidden";
+}
+
+catalogFrame.addEventListener("load", fitCatalog);
+window.addEventListener("resize", fitCatalog);
+window.addEventListener("load", fitCatalog);
+</script>
 	</body>
 </html>
