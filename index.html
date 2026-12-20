@@ -740,6 +740,118 @@
     <div id="istanbul-gallery"></div>
 
 </section>
+<section id="lettering-project" class="project-details" hidden>
+
+    <button id="back-lettering" class="project-back">
+        ← Type Exploration / CONCEPTUAL LETTERING
+    </button>
+
+    <div class="project-hero">
+
+        <div class="project-intro">
+
+            <span class="project-category">
+                TYPOGRAPHY / VISUAL EXPLORATION
+            </span>
+
+            <h1>
+                Conceptual<br>
+                <em style="color:#ed65b5;">lettering.</em>
+            </h1>
+
+            <p>
+                Five words, five distinct visual concepts.
+                A visual exploration of how letterforms
+                can express a word's meaning.
+            </p>
+
+            <div class="project-role">
+                <h4>PROCESS</h4>
+                <p>
+                    Hand-drawn sketches · Digital lettering<br>
+                    Concept development · Visual symbolism
+                </p>
+            </div>
+
+        </div>
+
+        <div class="project-cover">
+
+            <div class="brand-orbit orbit-pink"></div>
+            <div class="brand-orbit orbit-cyan"></div>
+            <div class="brand-orbit orbit-lime"></div>
+
+            <img src="assets/4.png" alt="Conceptual Lettering">
+
+        </div>
+
+    </div>
+
+    <div class="project-concept">
+        <div>
+            <h2>About the project</h2>
+            <p>
+                Each design begins with a hand-drawn idea
+                and evolves into a finished digital composition,
+                integrating symbols into the letters while
+                keeping the word recognizable.
+            </p>
+        </div>
+    </div>
+
+    <div id="lettering-gallery"></div>
+
+    <div class="lettering-ending">
+        <div>
+            <h2>Meaning through form.</h2>
+            <p>
+                From the first pencil line to the final composition,
+                each study shows how typography can communicate
+                an idea visually, not just through words.
+            </p>
+        </div>
+
+        <button id="lettering-return" class="fruvia-return">
+            ← Back to Type Exploration
+        </button>
+    </div>
+
+</section>
 <script src="script.js"></script>
+<audio id="bgMusic" src="assets/aranjman-slow-atmospheric-synthwave-189978.mp3" loop></audio>
+
+<script>
+document.addEventListener("click", function () {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.5;
+    music.play().catch(console.error);
+}, { once: true });
+</script>
+<script>
+const clickAudio = new (window.AudioContext || window.webkitAudioContext)();
+
+document.addEventListener("click", (e) => {
+    if (!e.target.closest("button, a, [role='button'], .btn")) return;
+
+    clickAudio.resume();
+
+    const sound = clickAudio.createOscillator();
+    const volume = clickAudio.createGain();
+    const now = clickAudio.currentTime;
+
+    sound.type = "sine";
+    sound.frequency.setValueAtTime(850, now);
+    sound.frequency.exponentialRampToValueAtTime(250, now + 0.15);
+
+    volume.gain.setValueAtTime(0.3, now);
+    volume.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+    sound.connect(volume);
+    volume.connect(clickAudio.destination);
+
+    sound.start(now);
+    sound.stop(now + 0.2);
+});
+</script>
 </body>
 </html>

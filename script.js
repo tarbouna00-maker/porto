@@ -1687,3 +1687,143 @@ if (happyCat) {
     `).forEach(item => observer.observe(item));
 
 })();
+;(() => {
+    const project = document.getElementById("lettering-project");
+    const gallery = document.getElementById("lettering-gallery");
+    const brand = document.getElementById("brand-projects");
+    const view = document.getElementById("view-brand-project");
+
+    if (!project || !gallery || !brand || !view) return;
+
+    const studies = [
+        {
+            title: "Freedom",
+            category: "WINGS & OPEN SPACE",
+            color: "#ed65b5",
+            description: "Wing shapes extend from the tightly stacked letters, suggesting flight and release.",
+            sketch: 10,
+            final: 9
+        },
+        {
+            title: "Magic",
+            category: "PLAYFUL SYMBOLISM",
+            color: "#c6ff40",
+            description: "A purple wizard hat and a yellow star turn the letters into a playful visual spell.",
+            sketch: 8,
+            final: 7
+        },
+        {
+            title: "Space",
+            category: "MOVEMENT & EXPLORATION",
+            color: "#65dfff",
+            description: "A rocket is integrated into futuristic lettering to evoke travel beyond Earth.",
+            sketch: 6,
+            final: 5
+        },
+        {
+            title: "Nile River",
+            category: "CULTURAL SYMBOLISM",
+            color: "#a59aff",
+            description: "Eye-of-Horus motifs and blue geometric lettering connect the Nile with Egyptian heritage.",
+            sketch: 4,
+            final: 3
+        },
+        {
+            title: "Motherhood",
+            category: "CARE & CONNECTION",
+            color: "#ed65b5",
+            description: "Mother-and-child illustrations replace rounded parts of the lettering to visualize care.",
+            sketch: 2,
+            final: 1
+        }
+    ];
+
+    const imagePath = number =>
+        `assets/4/conceptual lettering${String(number).padStart(2, "0")}.png`;
+
+    gallery.innerHTML = studies.map(item => `
+        <section class="lettering-study">
+
+            <div class="lettering-heading">
+                <div>
+                    <span style="color:${item.color}">
+                        ${item.category}
+                    </span>
+                    <h2>${item.title}</h2>
+                </div>
+                <p>${item.description}</p>
+            </div>
+
+            <div class="fruvia-row" style="--columns:2">
+
+                <figure class="fruvia-item">
+                    <img src="${imagePath(item.sketch)}"
+                         alt="${item.title} sketch">
+                    <figcaption>Original hand-drawn sketch</figcaption>
+                </figure>
+
+                <figure class="fruvia-item">
+                    <img src="${imagePath(item.final)}"
+                         alt="${item.title} final design">
+                    <figcaption>Final digital design</figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+    `).join("");
+
+    view.addEventListener("click", () => {
+        const card = brand.querySelectorAll(".brand-card")[3];
+
+        if (!card || card.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        project.hidden = false;
+        window.scrollTo(0, 0);
+
+        project.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function goBack() {
+        project.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    document.getElementById("back-lettering")
+        .addEventListener("click", goBack);
+
+    document.getElementById("lettering-return")
+        .addEventListener("click", goBack);
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => link.addEventListener("click", () => {
+            project.hidden = true;
+        }));
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            entry.target.animate([
+                { opacity: 0, transform: "translateY(40px) scale(.96)" },
+                { opacity: 1, transform: "translateY(0) scale(1)" }
+            ], {
+                duration: 850,
+                easing: "cubic-bezier(.16,1,.3,1)"
+            });
+
+            observer.unobserve(entry.target);
+        });
+    }, { threshold: .15 });
+
+    project.querySelectorAll(".fruvia-item")
+        .forEach(item => observer.observe(item));
+})();

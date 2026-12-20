@@ -2792,3 +2792,100 @@ html {
 #open-istanbul-catalog {
     display: none !important;
 }
+#lettering-project .project-hero {
+    display: grid;
+    grid-template-columns: 44% 53%;
+    gap: 3%;
+    align-items: center;
+}
+
+#lettering-project .project-intro h1 {
+    font-size: clamp(40px, 6vw, 90px);
+    line-height: 1.05;
+}
+
+#lettering-project .project-cover img {
+    width: 100%;
+    height: auto;
+}
+
+.lettering-study {
+    background: #24212e;
+    border: 1px solid #ffffff18;
+    border-radius: 20px;
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+.lettering-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.lettering-heading span {
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.lettering-heading h2 {
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.lettering-heading p {
+    max-width: 450px;
+    color: #bdb9c7;
+    line-height: 1.7;
+}
+
+.lettering-study .fruvia-item {
+    overflow: hidden;
+    border-radius: 14px;
+}
+
+.lettering-study img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform .6s ease;
+}
+
+.lettering-study img:hover {
+    transform: scale(1.03);
+}
+
+.lettering-ending {
+    background: #24212e;
+    border: 1px solid #ed65b550;
+    border-radius: 20px;
+    padding: 35px;
+    margin: 40px 0;
+}
+
+.lettering-ending h2 {
+    color: #ed65b5;
+    font-size: 30px;
+}
+
+.lettering-ending p {
+    color: #bdb9c7;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    #lettering-project .project-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .lettering-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .lettering-study .fruvia-row {
+        grid-template-columns: 1fr;
+    }
+}
