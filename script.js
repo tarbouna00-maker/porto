@@ -1548,7 +1548,45 @@ if (happyCat) {
         "Digital experience",
         "The source catalog includes an interactive HTML version, with navigation and embedded media.",
 
-        `<div class="istanbul-digital">
+        `<div class="catalog-reveal">
+
+    <button type="button" class="catalog-cover"
+        onclick="this.hidden=true;
+        const panel=this.nextElementSibling;
+        panel.hidden=false;
+        panel.querySelector('iframe').src='assets/CATALOG/index.html';
+        panel.animate([{opacity:0,transform:'scale(.96)'},{opacity:1,transform:'scale(1)'}],{duration:800,easing:'ease-out'});">
+
+        <img src="assets/3/istanboul12.png"
+             alt="Istanbul Modern Catalog">
+
+        <div class="catalog-overlay">
+            <span>INTERACTIVE EXPERIENCE</span>
+            <h2>Discover. Feel. Imagine.</h2>
+            <p>Explore the interactive catalog</p>
+            <span class="catalog-cta">
+                Click to Explore ↗
+            </span>
+        </div>
+    </button>
+
+    <div class="catalog-content" hidden>
+        <button type="button" class="catalog-close"
+            onclick="this.parentElement.hidden=true;
+            this.parentElement.previousElementSibling.hidden=false;
+            this.parentElement.querySelector('iframe').removeAttribute('src');">
+            ✕ Close Catalog
+        </button>
+
+        <iframe
+            title="Istanbul Modern Catalog"
+            allowfullscreen>
+        </iframe>
+    </div>
+
+</div>
+
+<div class="istanbul-digital">
             <h3>Discover. Feel. Imagine.</h3>
 
             <p>

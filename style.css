@@ -2680,3 +2680,112 @@ html {
         font-size: 12px;
     }
 }
+.catalog-reveal {
+    position: relative;
+    margin: 35px 0;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #5A7EBF;
+    animation: catalogGlow 4s infinite alternate;
+}
+
+.catalog-reveal [hidden] {
+    display: none !important;
+}
+
+.catalog-cover {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 450px;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+    background: #15151d;
+    cursor: pointer;
+    color: white;
+}
+
+.catalog-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: .55;
+    transition: transform .8s ease;
+}
+
+.catalog-cover:hover img {
+    transform: scale(1.08);
+}
+
+.catalog-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(transparent, #15151dcc);
+}
+
+.catalog-overlay h2 {
+    font-size: clamp(28px, 5vw, 60px);
+    color: white;
+}
+
+.catalog-cta {
+    background: #C5FF41;
+    color: #15151d;
+    padding: 15px 30px;
+    border-radius: 50px;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: .4s;
+}
+
+.catalog-cover:hover .catalog-cta {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #C5FF4180;
+}
+
+.catalog-content {
+    background: #15151d;
+    padding: 15px;
+}
+
+.catalog-content iframe {
+    width: 100%;
+    height: 80vh;
+    border: none;
+    border-radius: 12px;
+    background: white;
+}
+
+.catalog-close {
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff50;
+    border-radius: 30px;
+    padding: 12px 25px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+@keyframes catalogGlow {
+    from {
+        box-shadow: 0 0 15px #5A7EBF40;
+    }
+    to {
+        box-shadow: 0 0 30px #C5FF4150;
+    }
+}
+
+@media (max-width: 768px) {
+    .catalog-cover {
+        height: 320px;
+    }
+
+    .catalog-content iframe {
+        height: 65vh;
+    }
+}
