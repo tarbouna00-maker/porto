@@ -853,5 +853,45 @@ document.addEventListener("click", (e) => {
     sound.stop(now + 0.2);
 });
 </script>
+<button id="musicToggle" aria-label="Mute music">
+    🔊
+</button>
+
+<style>
+#musicToggle {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: #24212e;
+    border: 2px solid #ed65b5;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 99999;
+    box-shadow: 0 0 15px #ed65b560;
+    transition: transform .3s;
+}
+
+#musicToggle:hover {
+    transform: scale(1.15) rotate(-10deg);
+}
+</style>
+
+<script>
+(() => {
+    const music = document.getElementById("bgMusic");
+    const toggle = document.getElementById("musicToggle");
+
+    toggle.addEventListener("click", () => {
+        music.muted = !music.muted;
+        toggle.textContent = music.muted ? "🔇" : "🔊";
+        toggle.setAttribute("aria-label",
+            music.muted ? "Unmute music" : "Mute music");
+    });
+})();
+</script>
 </body>
 </html>

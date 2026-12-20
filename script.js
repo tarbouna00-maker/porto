@@ -747,7 +747,8 @@ if (happyCat) {
     if (!footer || !main) return;
 
     function updateFooter() {
-        footer.hidden = main.hidden;
+      footer.hidden = main.hidden ||
+    document.getElementById("lettering-project")?.hidden === false;
     }
 
     const observer = new MutationObserver(updateFooter);
@@ -756,7 +757,14 @@ if (happyCat) {
         attributes: true,
         attributeFilter: ["hidden"]
     });
+const lettering = document.getElementById("lettering-project");
 
+if (lettering) {
+    observer.observe(lettering, {
+        attributes: true,
+        attributeFilter: ["hidden"]
+    });
+}
     updateFooter();
 })();
 ;(() => {
