@@ -1341,3 +1341,311 @@ if (happyCat) {
     ).forEach(item => observer.observe(item));
 
 })();
+;(() => {
+    const gallery = document.getElementById("istanbul-gallery");
+    if (!gallery) return;
+
+    const row = (items) => `
+        <div class="fruvia-row" style="--columns:${items.length}">
+            ${items.map(([n, caption]) => `
+                <figure class="fruvia-item">
+                    <img src="assets/3/istanboul${String(n).padStart(2,"0")}.png"
+                         alt="${caption}" loading="lazy">
+                    <figcaption>${caption}</figcaption>
+                </figure>
+            `).join("")}
+        </div>
+    `;
+
+    const section = (title, description, content) => `
+        <section class="fruvia-group istanbul-group">
+            <h2>${title}</h2>
+            <p class="fruvia-description">${description}</p>
+            ${content}
+        </section>
+    `;
+
+    const palette = (colors) => `
+        <div class="istanbul-palette">
+            ${colors.map(([hex, name]) => `
+                <div>
+                    <div class="istanbul-swatch"
+                         style="background:${hex};color:${hex === '#D2232A' ? '#fff' : '#15151d'}">
+                        ${hex}
+                    </div>
+                    <p>${name}</p>
+                </div>
+            `).join("")}
+        </div>
+    `;
+
+    gallery.innerHTML =
+
+    section(
+        "Architectural inspiration",
+        "The museum’s facade, stacked volumes and spacious galleries informed the design direction.",
+        row([
+            [46,"Waterfront architecture"],
+            [45,"Facade and structural lines"],
+            [44,"Gallery interior"]
+        ])
+    ) +
+
+    section(
+        "Logo development",
+        "The design explores the museum’s initials and architectural silhouette before selecting a building-inspired mark.",
+
+        row([
+            [43,"Original museum logo · reference"],
+            [42,"Selected logo · architectural mark"]
+        ]) +
+
+        `<h3>Early directions</h3>` +
+
+        row([
+            [41,"Building silhouette"],
+            [40,"Initials"],
+            [39,"Linear monogram"],
+            [38,"Abstract monogram"]
+        ]) +
+
+        `<h3>Architectural refinement</h3>` +
+
+        row([
+            [37,"Exploration A"],
+            [36,"Exploration B"],
+            [35,"Exploration C"],
+            [34,"Final direction"]
+        ]) +
+
+        `<div class="istanbul-variations">
+            ${row([[33,"Logo system"]])}
+
+            <div class="istanbul-info">
+                <h3>Logo variations</h3>
+                <p>Positive, reversed and grayscale applications adapt the mark to different printed and digital formats.</p>
+            </div>
+        </div>`
+    ) +
+
+    section(
+        "Visual direction",
+        "The print materials use a cool architectural palette; the editorial catalog adds a vivid museum-red accent.",
+
+        `<div class="istanbul-palettes">
+            <div>
+                <h3>Print identity</h3>
+                ${palette([
+                    ["#FFFFFF","White"],
+                    ["#5A7EBF","Blue"],
+                    ["#C2C0BC","Concrete gray"]
+                ])}
+            </div>
+
+            <div>
+                <h3>Catalog palette</h3>
+                ${palette([
+                    ["#D2232A","Museum red"],
+                    ["#FFFFFF","White"],
+                    ["#5A7EBF","Blue"]
+                ])}
+            </div>
+        </div>` +
+
+        row([
+            [32,"Movie font · print direction"],
+            [31,"Berlin Sans FB · supporting type"]
+        ]) +
+
+        row([
+            [30,"Geometric pattern reference"],
+            [29,"Concrete texture"],
+            [28,"Light rectangular photo direction"]
+        ])
+    ) +
+
+    section(
+        "Flyer design",
+        "A structured grid combines museum photography with the architectural logo and blue graphic elements.",
+
+        row([
+            [27,"Final flyer · front"],
+            [26,"Final flyer · back"]
+        ]) +
+
+        row([
+            [25,"Front grid"],
+            [24,"Back grid"],
+            [23,"Printed front"],
+            [22,"Printed back"]
+        ])
+    ) +
+
+    section(
+        "Gate-fold brochure",
+        "Folded panels open into an editorial museum guide, showing architecture, information and gallery imagery.",
+
+        row([
+            [21,"Panel layout"],
+            [20,"Closed side · grid"],
+            [19,"Open spread · grid"]
+        ]) +
+
+        row([
+            [18,"Closed brochure · front"],
+            [17,"Closed brochure · back"]
+        ]) +
+
+        row([
+            [16,"Full open gate-fold spread"]
+        ]) +
+
+        row([
+            [15,"Printed · closed"],
+            [14,"Printed · opening"],
+            [13,"Printed · open"]
+        ])
+    ) +
+
+    section(
+        "Interactive catalog",
+        "The digital publication guides visitors through the museum, collection, photography, exhibitions and visit planning.",
+
+        row([
+            [12,"Catalog cover"],
+            [11,"Back cover"]
+        ]) +
+
+        `<h3>Editorial spreads</h3>` +
+
+        row([
+            [10,"Contents"],
+            [9,"About Istanbul Modern"]
+        ]) +
+
+        row([
+            [8,"Architecture and site"],
+            [7,"Collection"]
+        ]) +
+
+        row([
+            [6,"Photography"],
+            [5,"Exhibition overview and media slot"]
+        ]) +
+
+        row([
+            [4,"Ali Kazma: Landscapes of the Mind"],
+            [3,"Floating Islands"]
+        ]) +
+
+        row([
+            [2,"Renzo Piano: Genius Loci"],
+            [1,"Organize your visit and contact"]
+        ])
+    ) +
+
+    section(
+        "Digital experience",
+        "The source catalog includes an interactive HTML version, with navigation and embedded media.",
+
+        `<div class="istanbul-digital">
+            <h3>Discover. Feel. Imagine.</h3>
+
+            <p>
+                A unified museum experience across identity,
+                print and editorial design.<br>
+                Explore the complete publication through
+                the interactive catalog.
+            </p>
+
+            <div class="istanbul-actions">
+                <button id="open-istanbul-catalog" disabled>
+                    Open interactive catalog
+                </button>
+
+                <button id="istanbul-return" class="fruvia-return">
+                    ← Back to Brand Identity
+                </button>
+            </div>
+        </div>`
+    );
+
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const project = document.getElementById("istanbul-project");
+    const view = document.getElementById("view-brand-project");
+
+    if (!brand || !project || !view) return;
+
+    document.getElementById("nefertari-project").after(project);
+
+    view.addEventListener("click", () => {
+        const card = brand.querySelectorAll(".brand-card")[2];
+
+        if (card.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        project.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        project.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function goBack() {
+        project.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    document.getElementById("back-istanbul")
+        .addEventListener("click", goBack);
+
+    document.getElementById("istanbul-return")
+        .addEventListener("click", goBack);
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => {
+            link.addEventListener("click", () => {
+                project.hidden = true;
+            });
+        });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+
+                entry.target.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(40px) scale(.96)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0) scale(1)"
+                    }
+                ], {
+                    duration: 850,
+                    easing: "cubic-bezier(.16,1,.3,1)"
+                });
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .15 });
+
+    project.querySelectorAll(`
+        .fruvia-item,
+        .istanbul-swatch,
+        .istanbul-info,
+        .istanbul-digital
+    `).forEach(item => observer.observe(item));
+
+})();
