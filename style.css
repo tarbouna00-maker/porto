@@ -2359,3 +2359,67 @@ html {
         grid-template-columns: 1fr !important;
     }
 }
+#nefertari-project .project-hero {
+    display: grid;
+    grid-template-columns: 44% 53%;
+    gap: 3%;
+    align-items: center;
+}
+
+#nefertari-project .project-intro h1 {
+    font-size: clamp(40px, 6vw, 95px);
+    color: #c9a66b;
+}
+
+#nefertari-project .project-cover img {
+    width: 100%;
+    height: auto;
+}
+
+.nefertari-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.nefertari-stat,
+.nefertari-process > div {
+    background: #24212e;
+    border: 1px solid #c9a66b40;
+    border-radius: 15px;
+    padding: 25px;
+}
+
+.nefertari-stat strong {
+    font-size: 48px;
+    color: #c9a66b;
+}
+
+.nefertari-stat p,
+.nefertari-process p {
+    color: #bdb9c7;
+    line-height: 1.7;
+}
+
+.nefertari-process {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.nefertari-process b {
+    color: #c9a66b;
+}
+
+@media (max-width: 768px) {
+    #nefertari-project .project-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .nefertari-stats,
+    .nefertari-process {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

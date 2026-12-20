@@ -1128,3 +1128,216 @@ if (happyCat) {
 
     items.forEach(item => observer.observe(item));
 })();
+;(() => {
+    const gallery = document.getElementById("nefertari-gallery");
+    if (!gallery) return;
+
+    const groups = [
+        {
+            title: "The challenge",
+            description: "The original visual identity was perceived as dated in the project's initial audience research.",
+            rows: [
+                [[15, "Original logo"], [14, "Existing product branding"], [13, "Existing promotional design"]]
+            ]
+        },
+        {
+            title: "Design objective",
+            description: "Refresh the logo and make the identity more relevant to younger audiences, while preserving its Egyptian essence.",
+            rows: []
+        },
+        {
+            title: "Target audience",
+            description: "Men and women from middle to upper income groups interested in natural skin and body care.",
+            rows: []
+        },
+        {
+            title: "Initial research",
+            description: "4 responses · Exploratory sample",
+            stats: [
+                ["75%", "Said the brand looked too classic to strongly attract younger customers."],
+                ["75%", "Felt that the original logo was simple but needed updating."]
+            ],
+            rows: []
+        },
+        {
+            title: "Design process",
+            description: "The project moved from brand research and customer needs to developing a new logo.",
+            process: true,
+            rows: [
+                [[12, "Visual direction · Warm neutrals, olive and gold"], [11, "Hand-drawn logo sketches"]]
+            ]
+        },
+        {
+            title: "Logo exploration",
+            description: "Initial sketches and alternative concepts explored different forms of Egyptian-inspired symbolism.",
+            rows: [
+                [[10, "Early monogram concept"], [9, "AI-assisted exploration · Profile"], [8, "AI-assisted exploration · Lotus"]]
+            ]
+        },
+        {
+            title: "Before & after",
+            description: "The selected mark uses a fine gold line illustration of a face with botanical details.",
+            rows: [
+                [[7, "Before · Original brand identity"], [6, "After · Selected logo redesign"]]
+            ]
+        },
+        {
+            title: "Creative direction",
+            description: "The new direction combines organic illustration, restrained lettering and a gold accent for a softer, more refined identity.",
+            rows: []
+        },
+        {
+            title: "Brand applications",
+            description: "Product mockups show how the redesigned mark carries across the skin and body care range.",
+            rows: [
+                [[5, "Product range · Packaging mockup"], [4, "Natural product styling"]],
+                [[3, "E-commerce application concept"]]
+            ]
+        },
+        {
+            title: "Feedback & results",
+            description: "A follow-up survey assessed the new logo's first impression and ease of recognition.",
+            stats: [
+                ["90.9%", "Selected all three impressions: luxurious, natural and modern. · 11 responses"],
+                ["100%", "Found the new logo easy to read and recognize at first glance. · 11 responses"]
+            ],
+            rows: [
+                [[2, "First impression · Survey"], [1, "Readability · Survey"]]
+            ]
+        }
+    ];
+
+    gallery.innerHTML = groups.map(group => `
+        <section class="fruvia-group nefertari-group">
+
+            <h2>${group.title}</h2>
+
+            <p class="fruvia-description">
+                ${group.description}
+            </p>
+
+            ${group.stats ? `
+                <div class="nefertari-stats">
+                    ${group.stats.map(([value, text]) => `
+                        <div class="nefertari-stat">
+                            <strong>${value}</strong>
+                            <p>${text}</p>
+                        </div>
+                    `).join("")}
+                </div>
+            ` : ""}
+
+            ${group.process ? `
+                <div class="nefertari-process">
+                    <div><b>Research</b><p>Egyptian brand</p></div>
+                    <div><b>Empathize</b><p>Customer needs</p></div>
+                    <div><b>Define</b><p>Outdated identity</p></div>
+                    <div><b>Ideate</b><p>New logo</p></div>
+                </div>
+            ` : ""}
+
+            ${group.rows.map(row => `
+                <div class="fruvia-row"
+                     style="--columns:${row.length}">
+
+                    ${row.map(([number, caption]) => `
+                        <figure class="fruvia-item">
+
+                            <img
+                                src="assets/2/nafertari${String(number).padStart(2, "0")}.png"
+                                alt="${caption}"
+                                loading="lazy"
+                            >
+
+                            <figcaption>${caption}</figcaption>
+
+                        </figure>
+                    `).join("")}
+
+                </div>
+            `).join("")}
+
+        </section>
+    `).join("") + `
+        <p class="fruvia-description">
+            The small follow-up sample suggests a positive response
+            to the redesign. These findings are exploratory, not a
+            measure of commercial performance or market-wide
+            consumer behavior.
+        </p>
+    `;
+
+})();
+;(() => {
+    const brand = document.getElementById("brand-projects");
+    const project = document.getElementById("nefertari-project");
+    const view = document.getElementById("view-brand-project");
+
+    if (!brand || !project || !view) return;
+
+    document.getElementById("fruvia-project").after(project);
+
+    view.addEventListener("click", () => {
+        const card = brand.querySelectorAll(".brand-card")[1];
+
+        if (card.style.opacity !== "1") return;
+
+        brand.hidden = true;
+        project.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        project.animate([
+            { opacity: 0, transform: "translateY(30px)" },
+            { opacity: 1, transform: "translateY(0)" }
+        ], {
+            duration: 800,
+            easing: "ease-out"
+        });
+    });
+
+    function goBack() {
+        project.hidden = true;
+        brand.hidden = false;
+        window.scrollTo(0, 0);
+    }
+
+    document.getElementById("back-nefertari")
+        .addEventListener("click", goBack);
+
+    document.getElementById("nefertari-return")
+        .addEventListener("click", goBack);
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            project.hidden = true;
+        });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.animate([
+                    {
+                        opacity: 0,
+                        transform: "translateY(40px) scale(.96)"
+                    },
+                    {
+                        opacity: 1,
+                        transform: "translateY(0) scale(1)"
+                    }
+                ], {
+                    duration: 850,
+                    easing: "cubic-bezier(.16,1,.3,1)"
+                });
+
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.15 });
+
+    project.querySelectorAll(
+        ".fruvia-item, .nefertari-stat, .nefertari-process > div"
+    ).forEach(item => observer.observe(item));
+
+})();
