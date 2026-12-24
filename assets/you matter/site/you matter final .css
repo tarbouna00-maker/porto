@@ -1,0 +1,591 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+}
+
+/* SECTION */
+.screen{
+    width:100vw;
+    height:100vh;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-size:100% 100%;
+    position:relative;
+}
+
+/* HOME */
+.home{
+    background-image:url("screen/Desktop - 2.png");
+}
+
+/* NAV */
+.nav{
+    position:absolute;
+    top:40px;
+    right:140px;
+    display:flex;
+    gap:60px;
+}
+
+.nav a{
+    font-size:32px;
+    font-weight:900;
+    color:black;
+    text-decoration:none;
+}
+
+/* MENU */
+.menu{
+    position:absolute;
+    top:40px;
+    right:60px;
+    width:40px;
+}
+
+.menu span{
+    display:block;
+    height:5px;
+    background:black;
+    margin:6px 0;
+    border-radius:10px;
+}
+
+/* HOME CONTENT */
+.home-content{
+    position:absolute;
+    top:38%;
+    left:55%;
+    transform:translateY(-50%);
+    text-align:center;
+    width:700px;
+}
+
+/* TITLE */
+.home-content h1{
+    font-size:96px;
+    font-weight:900;
+    margin-bottom:90px;
+    white-space:nowrap;
+}
+
+/* TEXT */
+.home-content p{
+    font-size:40px;
+    margin-bottom:35px;
+}
+
+/* 🔥 BUTTON (بقى لينك) */
+.start-btn{
+    display:inline-block;
+    font-size:25px;
+    padding:18px 45px;
+    background:#e2aa92;
+    border-radius:15px;
+    font-weight:800;
+    text-decoration:none;
+    color:black;
+}
+
+/* ABOUT */
+.about{
+    background-image:url("screen/Desktop - 3.png");
+}
+
+.about-content{
+    position:absolute;
+    top:170px;
+    left:260px;
+    width:500px;
+}
+.learn-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:420px;
+    height:90px;
+    text-decoration:none;
+    color:black;
+    font-size:32px;
+    font-weight:900;
+}
+.about-content h1{
+    font-size:90px;
+    font-weight:900;
+    margin-bottom:90px;
+}
+
+.about-content p{
+    font-size:32px;
+    line-height:1.5;
+    margin-bottom:80px;
+}
+
+.about-content button{
+    width:420px;
+    height:90px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:none;
+    font-size:32px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+/* REALITY */
+.reality{
+    background-image:url("screen/Desktop - 4.png");
+    position:relative;
+}
+
+.mind{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:100%;
+    height:100%;
+}
+
+.center{
+    position:absolute;
+    top:48%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    font-size:64px;
+    font-weight:900;
+}
+
+.mind span{
+    position:absolute;
+    font-size:48px;
+    font-weight:700;
+}
+
+.stress{
+    top:20%;
+    left:25%;
+    transform:rotate(-30deg);
+}
+
+.anxiety{
+    top:20%;
+    right:20%;
+    transform:rotate(25deg);
+}
+
+.pressure{
+    top:45%;
+    left:10%;
+    transform:rotate(-10deg);
+}
+
+.loneliness{
+    top:45%;
+    right:10%;
+    transform:rotate(5deg);
+}
+
+.burnout{
+    bottom:20%;
+    left:25%;
+    transform:rotate(-30deg);
+}
+
+.silence{
+    bottom:20%;
+    right:20%;
+    transform:rotate(30deg);
+}
+.reality-stats{
+    background-image:url("screen/Desktop - 5.png");
+}
+
+.reality-title{
+    position:absolute;
+    top:130px;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:128px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.stats-box{
+    position:absolute;
+    top:465px;
+    left:50%;
+    transform:translateX(-50%);
+    width:1320px;
+    display:flex;
+    justify-content:space-between;
+    text-align:center;
+}
+
+.stat-item{
+    width:420px;        /* 👈 وسع البلوك */
+}
+
+/* كمان خلي السطور أريح */
+.stat-item p{
+    font-size:40px;
+    line-height:1.5;    /* 👈 مسافات أكبر بين السطور */
+}
+
+
+.stat-item h2{
+    font-size:64px;
+    font-weight:900;
+    margin-bottom:25px;
+}
+
+.stat-item p{
+    font-size:40px;
+    line-height:1.25;
+}
+/* LIFE SCREEN */
+.life{
+    background-image:url("screen/Desktop - 6.png");
+    position:relative;
+}
+
+/* كل الكلام */
+.life span{
+    position:absolute;
+    font-size:40px;
+    font-weight:700;
+}
+
+/* STUDY */
+.study{
+    top:30%;
+    left:2.5%;
+}
+
+/* WORK */
+.work{
+    top:10%;
+    left:35%;
+    transform:translateX(-50%);
+}
+
+/* SOCIAL MEDIA */
+.social{
+    top:17%;
+    right:5%;
+    text-align:center;
+}
+
+/* FAMILY PRESSURE */
+.family{
+    bottom:18%;
+    left:30%;
+    text-align:center;
+}
+
+/* OVERTHINKING */
+.overthinking{
+    bottom:15%;
+    right:2.5%;
+}
+/* FEEL SCREEN */
+.feel{
+    background-image:url("screen/Desktop - 7.png");
+}
+
+/* الكونتينر */
+.feel-content{
+    position:absolute;
+    top:120px;
+    left:60%;
+    transform:translateX(-50%);
+    text-align:center;
+}
+
+/* العنوان */
+.feel-content h1{
+    font-size:80px;
+    font-weight:900;
+    margin-bottom:15px;
+}
+
+/* الخط */
+.line{
+    width:500px;
+    height:3px;
+    background:#e2aa92;
+    margin:0 auto 20px;
+}
+
+/* الجملة */
+.subtitle{
+    font-size:32px;
+    margin-bottom:80px;
+}
+
+/* الكروت */
+.cards{
+    display:flex;
+    gap:60px;
+    justify-content:center;
+}
+
+/* الكارد */
+.card{
+    width:220px;
+    height:260px;
+    border:2px solid rgba(0,0,0,0.2);
+    border-radius:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+/* عنوان الكارد */
+.card h2{
+    font-size:28px;
+    margin-bottom:15px;
+}
+
+/* الايقون */
+.card img{
+    width:80px;
+    margin-bottom:15px;
+}
+
+/* النص */
+.card p{
+    font-size:18px;
+    text-align:center;
+}
+/* HOPE SCREEN */
+.hope{
+    background-image:url("screen/Desktop - 8.png");
+    position:relative;
+}
+
+/* CONTENT */
+.hope-content{
+    position:absolute;
+    top:45%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    text-align:center;
+}
+
+/* TITLE */
+.hope-content h1{
+    font-size:72px;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+/* SUBTITLE */
+.hope-content p{
+    font-size:36px;
+    margin-bottom:40px;
+}
+
+/* BUTTON */
+.hope-btn{
+    display:inline-block;
+    padding:20px 60px;
+    background:#e2aa92;
+    border-radius:15px;
+    font-size:28px;
+    font-weight:800;
+    text-decoration:none;
+    color:black;
+}
+/* CONTACT */
+.contact{
+    background-image:url("screen/Desktop - 9.png");
+    position:relative;
+}
+
+/* CONTAINER */
+.contact-container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%, -50%);
+    width:90%;
+    height:80%;
+}
+
+/* FORM */
+.form{
+    position:absolute;
+    left:5%;
+    top:20%;
+    width:45%;
+}
+
+/* INPUT BOX */
+.input-box{
+    display:flex;
+    align-items:center;
+    background:#f2ede8;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:25px;
+}
+
+.input-box img{
+    width:40px;
+    margin-right:15px;
+}
+
+.input-box input{
+    border:none;
+    outline:none;
+    background:transparent;
+    font-size:24px;
+    width:100%;
+}
+
+/* TEXTAREA */
+textarea{
+    width:100%;
+    height:220px;
+    border:none;
+    border-radius:15px;
+    padding:20px;
+    font-size:24px;
+    background:#f2ede8;
+    resize:none;
+    outline:none;
+}
+
+/* BUTTON */
+.send-btn{
+    position:absolute;
+    bottom:10%;
+    right:25%;
+    padding:20px 80px;
+    background:#d8a07e;
+    border:none;
+    border-radius:10px;
+    font-size:26px;
+    font-weight:700;
+    cursor:pointer;
+}
+/* FOOTER */
+.footer{
+    background-image:url("screen/Frame 1.png");
+    background-size:100% 100%;
+    padding:60px 80px 30px;
+}
+
+/* CONTAINER */
+.footer-container{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+}
+
+/* LEFT */
+.footer-left{
+    display:flex;
+    align-items:center;
+    gap:20px;
+}
+
+.logo{
+    width:120px;
+}
+
+.brand-text h2{
+    font-size:28px;
+    margin-bottom:5px;
+}
+
+.brand-text p{
+    font-size:18px;
+}
+
+/* LINES */
+.line{
+    width:1px;
+    height:120px;
+    background:black;
+}
+
+/* LINKS */
+.footer-links{
+    display:flex;
+    flex-direction:column;
+}
+
+.footer-links h3{
+    margin-bottom:15px;
+}
+
+.footer-links a{
+    text-decoration:none;
+    color:black;
+    margin-bottom:8px;
+    font-size:18px;
+}
+
+/* SOCIAL */
+.footer-social h3{
+    margin-bottom:15px;
+}
+
+.icons img{
+    width:35px;
+    margin-right:15px;
+}
+
+/* SUBSCRIBE */
+.footer-subscribe h3{
+    margin-bottom:10px;
+}
+
+.footer-subscribe p{
+    margin-bottom:15px;
+}
+
+/* BOX */
+.subscribe-box{
+    display:flex;
+    border:1px solid black;
+    border-radius:15px;
+    overflow:hidden;
+}
+
+.subscribe-box input{
+    border:none;
+    padding:12px;
+    width:200px;
+    outline:none;
+}
+
+.subscribe-box button{
+    background:#d8a07e;
+    border:none;
+    padding:0 20px;
+    cursor:pointer;
+    font-size:20px;
+}
+
+/* COPYRIGHT */
+.copy{
+    text-align:center;
+    margin-top:30px;
+    font-size:18px;
+}

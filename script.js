@@ -2545,3 +2545,2716 @@ document.addEventListener("click", (e) => {
             music.muted ? "Unmute music" : "Mute music");
     });
 })();
+;(() => {
+
+    const advertising = document.getElementById("advertising-projects");
+    const work = document.getElementById("work");
+    const footer = document.getElementById("site-footer");
+
+    const card = [...document.querySelectorAll(".work-card")]
+        .find(card => /advertising/i.test(card.textContent));
+
+    if (!advertising || !work || !card) return;
+
+    // OPEN ADVERTISING
+
+    card.addEventListener("click", (e) => {
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        work.hidden = true;
+        advertising.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            advertising.animate([
+                { opacity: 0, transform: "translateY(35px)" },
+                { opacity: 1, transform: "translateY(0)" }
+            ], {
+                duration: 800,
+                easing: "ease-out"
+            });
+        }
+
+    }, true);
+
+    // CAMPAIGN FILMS
+
+    const films = advertising.querySelectorAll(".ad-film");
+
+    films.forEach(film => {
+
+        const video = film.querySelector("video");
+        const play = film.querySelector(".ad-play");
+
+        play.setAttribute("aria-label", "Play campaign film");
+
+        play.addEventListener("click", () => {
+
+            advertising.querySelectorAll("video").forEach(other => {
+                if (other !== video) other.pause();
+            });
+
+            video.controls = true;
+
+            video.play().then(() => {
+                play.hidden = true;
+            }).catch(() => {
+                play.hidden = false;
+                video.controls = false;
+            });
+
+        });
+
+        video.addEventListener("ended", () => {
+            play.hidden = false;
+            video.controls = false;
+        });
+
+    });
+
+    // STOP ALL VIDEOS
+
+    function stopFilms() {
+
+        films.forEach(film => {
+
+            const video = film.querySelector("video");
+
+            video.pause();
+            video.controls = false;
+            film.querySelector(".ad-play").hidden = false;
+
+        });
+
+    }
+
+    // BACK BUTTON
+
+    document.getElementById("back-advertising")
+        .addEventListener("click", () => {
+
+            stopFilms();
+
+            advertising.hidden = true;
+            work.hidden = false;
+
+            window.scrollTo(0, 0);
+
+        });
+
+    // NAVBAR
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+                stopFilms();
+                advertising.hidden = true;
+            }, true);
+
+        });
+
+    // 3D HOVER EFFECT
+
+    const visual = advertising.querySelector(".ad-visual");
+    const artwork = advertising.querySelector(".ad-artwork");
+
+    visual.addEventListener("pointermove", (e) => {
+
+        const rect = visual.getBoundingClientRect();
+
+        const x = (e.clientX - rect.left) / rect.width - .5;
+        const y = (e.clientY - rect.top) / rect.height - .5;
+
+        artwork.style.setProperty("--ad-x", `${-y * 18}deg`);
+        artwork.style.setProperty("--ad-y", `${x * 22}deg`);
+
+    });
+
+    visual.addEventListener("pointerleave", () => {
+
+        artwork.style.setProperty("--ad-x", "0deg");
+        artwork.style.setProperty("--ad-y", "0deg");
+
+    });
+
+})();
+// AMANDA MILANO — PROJECT INTERACTION
+
+;(() => {
+    const advertising = document.getElementById("advertising-projects");
+    const project = document.getElementById("amanda-project");
+    const open = document.getElementById("explore-amanda");
+
+    if (!advertising || !project || !open) return;
+
+    function stopVideos(section) {
+        section.querySelectorAll("video").forEach(video => {
+            video.pause();
+            video.currentTime = 0;
+            video.controls = false;
+        });
+
+        section.querySelectorAll(".am-play, .ad-play").forEach(button => {
+            button.hidden = false;
+        });
+    }
+
+    // Open Amanda project
+
+    open.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        stopVideos(advertising);
+
+        advertising.hidden = true;
+        project.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            project.animate([
+                { opacity: 0, transform: "translateY(35px)" },
+                { opacity: 1, transform: "translateY(0)" }
+            ], {
+                duration: 800,
+                easing: "ease-out"
+            });
+        }
+    }, true);
+
+    // Back to Advertising
+
+    function closeProject() {
+        stopVideos(project);
+
+        project.hidden = true;
+        advertising.hidden = false;
+
+        window.scrollTo(0, 0);
+    }
+
+    ["back-amanda", "close-amanda"].forEach(id => {
+        document.getElementById(id)
+            ?.addEventListener("click", closeProject);
+    });
+
+    // Video controls
+
+    project.querySelectorAll(".am-film").forEach(film => {
+        const video = film.querySelector("video");
+        const play = film.querySelector(".am-play");
+
+        if (!video || !play) return;
+
+        play.addEventListener("click", () => {
+
+            project.querySelectorAll("video").forEach(other => {
+                if (other !== video) other.pause();
+            });
+
+            video.controls = true;
+
+            video.play().then(() => {
+                play.hidden = true;
+            }).catch(() => {
+                play.hidden = false;
+                video.controls = false;
+            });
+        });
+
+        video.addEventListener("ended", () => {
+            play.hidden = false;
+            video.controls = false;
+        });
+    });
+
+    // 3D image movement
+
+    const visual = project.querySelector(".am-hero-visual");
+    const image = visual?.querySelector("img");
+
+    if (visual && image) {
+        visual.addEventListener("pointermove", (e) => {
+            const rect = visual.getBoundingClientRect();
+
+            const x = (e.clientX - rect.left) / rect.width - 0.5;
+            const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+            image.style.setProperty("--am-x", `${-y * 20}deg`);
+            image.style.setProperty("--am-y", `${x * 25}deg`);
+        });
+
+        visual.addEventListener("pointerleave", () => {
+            image.style.setProperty("--am-x", "0deg");
+            image.style.setProperty("--am-y", "0deg");
+        });
+    }
+
+    // Navigation
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            stopVideos(project);
+            project.hidden = true;
+        }, true);
+    });
+
+})();
+// INTERACTIVE CINEMATIC FILM STRIP
+
+;(() => {
+
+    const section = document.getElementById("filming-projects");
+    const work = document.getElementById("work");
+
+    if (!section || !work) return;
+
+    const films = [
+
+        {
+            title: "One Last Chance",
+            type: "SHORT FILM",
+            duration: "05:22",
+            description: "Romantic short film · Written & directed by Maram Ayman",
+            src: "assets/WhatsApp Video 2025-05-21 at 21.41.21_e1d51f4e.mp4"
+        },
+
+        {
+            title: "Grand Egyptian Museum",
+            type: "DOCUMENTARY",
+            duration: "01:35",
+            description: "Documentary · Egyptian heritage",
+            src: "assets/IMG_5219.mp4"
+        },
+
+        {
+            title: "Jumanji",
+            type: "TRAILER EDIT",
+            duration: "01:11",
+            description: "Trailer editing · Adventure film",
+            src: "assets/Trailer 1 Tma.mp4"
+        },
+
+        {
+            title: "Travel Diaries",
+            type: "TRAVEL REEL",
+            duration: "01:20",
+            description: "Vertical travel edit · Landscapes and experiences",
+            src: "assets/Travel Vlog Tma.mp4"
+        },
+
+        {
+            title: "A Day Out",
+            type: "LIFESTYLE VIDEO",
+            duration: "00:48",
+            description: "Lifestyle edit · Everyday moments",
+            src: "assets/Img 1876.mp4"
+        },
+
+        {
+            title: "Villa Café",
+            type: "CAFÉ PROMO",
+            duration: "02:02",
+            description: "Café video · Coffee preparation and atmosphere",
+            src: "assets/Sequence 01_1.mp4"
+        },
+
+        {
+            title: "Scenic Escape",
+            type: "SCENIC MONTAGE",
+            duration: "00:21",
+            description: "Scenic montage · Travel and landscapes",
+            src: "assets/WhatsApp Video 2026-04-20 at 12.28.40 PM.mp4"
+        },
+
+        {
+            title: "Talk Show Teaser",
+            type: "TEASER EDIT",
+            duration: "00:37",
+            description: "Teaser edit · Entertainment",
+            src: "assets/activity1.mp4"
+        },
+
+        {
+            title: "Café Moments",
+            type: "SHORT VIDEO",
+            duration: "00:54",
+            description: "Short video · Café scenes and emotion",
+            src: "assets/IMG_4208_10.mp4"
+        }
+
+    ];
+
+    const reel = document.getElementById("film-reel");
+    const track = document.getElementById("film-track");
+    const player = document.getElementById("film-player");
+    const fullVideo = document.getElementById("film-full-video");
+
+    const prev = document.getElementById("film-prev");
+    const next = document.getElementById("film-next");
+
+    let current = 0;
+
+    // Create video cards
+
+    track.innerHTML = films.map((film, i) => `
+        <button class="film-card" data-index="${i}">
+
+            <span class="film-preview">
+                <video
+                    src="${film.src}"
+                    preload="metadata"
+                    muted
+                    playsinline>
+                </video>
+
+                <span class="film-play">▶</span>
+            </span>
+
+            <span class="film-card-caption">
+                <strong>${film.title}</strong>
+                <span>${film.duration}</span>
+            </span>
+
+            <span class="film-type">${film.type}</span>
+
+        </button>
+    `).join("");
+
+    const cards = [...track.querySelectorAll(".film-card")];
+
+    // Center selected film
+
+    function moveTrack(drag = 0) {
+
+        const card = cards[current];
+
+        const position =
+            reel.clientWidth / 2 -
+            card.offsetLeft -
+            card.offsetWidth / 2 + drag;
+
+        track.style.transform =
+            `translate3d(${position}px, 0, 0)`;
+    }
+
+    function selectFilm(index) {
+
+        current = Math.max(0, Math.min(index, films.length - 1));
+
+        const film = films[current];
+
+        cards.forEach((card, i) => {
+            card.classList.toggle("active", i === current);
+            card.setAttribute("aria-pressed", i === current);
+        });
+
+        document.getElementById("film-title")
+            .textContent = film.title;
+
+        document.getElementById("film-description")
+            .textContent = film.description;
+
+        document.getElementById("film-counter")
+            .textContent =
+            `${String(current + 1).padStart(2, "0")} / 09`;
+
+        document.getElementById("film-progress-bar")
+            .style.width = `${(current + 1) / films.length * 100}%`;
+
+        prev.disabled = current === 0;
+        next.disabled = current === films.length - 1;
+
+        moveTrack();
+    }
+
+    // Mouse wheel scroll
+
+    let lastScroll = 0;
+
+    reel.addEventListener("wheel", (e) => {
+
+        const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+            ? e.deltaX : e.deltaY;
+
+        if (Math.abs(delta) < 2) return;
+
+        const direction = delta > 0 ? 1 : -1;
+
+        if (
+            (current === 0 && direction === -1) ||
+            (current === films.length - 1 && direction === 1)
+        ) return;
+
+        e.preventDefault();
+
+        if (Date.now() - lastScroll < 300) return;
+
+        lastScroll = Date.now();
+
+        selectFilm(current + direction);
+
+    }, { passive: false });
+
+    // Mouse and touch dragging
+
+    let startX = 0;
+    let dragging = false;
+    let pointerID = null;
+    let lastDrag = 0;
+
+    reel.addEventListener("pointerdown", (e) => {
+
+        if (e.button !== 0 || !e.isPrimary) return;
+
+        pointerID = e.pointerId;
+        startX = e.clientX;
+        dragging = false;
+    });
+
+    reel.addEventListener("pointermove", (e) => {
+
+        if (e.pointerId !== pointerID) return;
+
+        const distance = e.clientX - startX;
+
+        if (Math.abs(distance) > 8 && !dragging) {
+            dragging = true;
+            reel.setPointerCapture(e.pointerId);
+            reel.classList.add("is-dragging");
+        }
+
+        if (dragging) moveTrack(distance);
+    });
+
+    function endDrag(e) {
+
+        if (e.pointerId !== pointerID) return;
+
+        const distance = e.clientX - startX;
+
+        reel.classList.remove("is-dragging");
+
+        if (dragging) {
+
+            lastDrag = Date.now();
+
+            const step = cards[current].offsetWidth + 20;
+
+            if (Math.abs(distance) > 45) {
+                const amount = Math.max(
+                    1, Math.round(Math.abs(distance) / step)
+                );
+
+                selectFilm(current + (distance < 0 ? amount : -amount));
+            } else {
+                moveTrack();
+            }
+        }
+
+        dragging = false;
+        pointerID = null;
+    }
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
+
+    // Play selected film
+
+    function playFilm() {
+
+        if (player.open) return;
+
+        fullVideo.src = films[current].src;
+        player.showModal();
+        fullVideo.play().catch(() => {});
+
+    }
+
+    track.addEventListener("click", (e) => {
+
+        if (Date.now() - lastDrag < 350) return;
+
+        const card = e.target.closest(".film-card");
+
+        if (!card) return;
+
+        const index = Number(card.dataset.index);
+
+        if (index === current) {
+            playFilm();
+        } else {
+            selectFilm(index);
+        }
+
+    });
+
+    prev.addEventListener("click", () => selectFilm(current - 1));
+    next.addEventListener("click", () => selectFilm(current + 1));
+
+    document.getElementById("film-view")
+        .addEventListener("click", playFilm);
+
+    document.getElementById("film-player-close")
+        .addEventListener("click", () => player.close());
+
+    player.addEventListener("close", () => {
+        fullVideo.pause();
+        fullVideo.removeAttribute("src");
+        fullVideo.load();
+    });
+
+    // Keyboard controls
+
+    section.addEventListener("keydown", (e) => {
+        if (player.open) return;
+
+        if (e.key === "ArrowRight") {
+            e.preventDefault();
+            selectFilm(current + 1);
+        }
+
+        if (e.key === "ArrowLeft") {
+            e.preventDefault();
+            selectFilm(current - 1);
+        }
+    });
+
+    // Open Filming page from All Projects
+
+    document.addEventListener("click", (e) => {
+
+        const card = e.target.closest(".work-card");
+
+        if (!card || !/filmmaking|filming|video\s*editing/i.test(card.textContent)) return;
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        work.hidden = true;
+        section.hidden = false;
+
+        window.scrollTo(0, 0);
+
+        requestAnimationFrame(() => selectFilm(0));
+
+    }, true);
+
+    // Back to All Projects
+
+    document.getElementById("film-back")
+        .addEventListener("click", () => {
+
+            if (player.open) player.close();
+
+            section.hidden = true;
+            work.hidden = false;
+
+            window.scrollTo(0, 0);
+        });
+
+    document.querySelectorAll(".portfolio-nav a").forEach(link => {
+        link.addEventListener("click", () => {
+            if (player.open) player.close();
+            section.hidden = true;
+        }, true);
+    });
+
+    window.addEventListener("resize", () => {
+        if (!section.hidden) moveTrack();
+    });
+
+})();
+// =========================
+// UI / UX DIGITAL WORLDS
+// =========================
+
+;(() => {
+
+    const hub = document.getElementById("uiux-projects");
+    const work = document.getElementById("work");
+    const stage = document.getElementById("ux-stage");
+    const footer = document.getElementById("site-footer");
+    const status = document.getElementById("ux-status");
+
+    if (!hub || !work || !stage) return;
+
+    const projects = [...hub.querySelectorAll(".ux-project")];
+
+    const detailIDs = [
+        "parkour-project",
+        "shop-expert-project",
+        "you-matter-project",
+        "fruvia-web-project"
+    ];
+
+    let statusTimer;
+
+    // Hide project details
+
+    function hideDetails() {
+
+        detailIDs.forEach(id => {
+
+            const detail = document.getElementById(id);
+
+            if (detail) detail.hidden = true;
+
+        });
+
+    }
+
+    // Open UI/UX page
+
+    function openHub() {
+
+        hideDetails();
+
+        work.hidden = true;
+        hub.hidden = false;
+
+        if (footer) footer.hidden = false;
+
+        status.hidden = true;
+
+        window.scrollTo(0, 0);
+
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            hub.animate([
+                {
+                    opacity: 0,
+                    transform: "translateY(30px)"
+                },
+                {
+                    opacity: 1,
+                    transform: "translateY(0)"
+                }
+            ], {
+                duration: 700,
+                easing: "ease-out"
+            });
+
+        }
+
+    }
+
+    // Connect All Projects UI/UX card
+
+    document.addEventListener("click", (e) => {
+
+        const card = e.target.closest(".work-card");
+
+        if (!card) return;
+
+        if (!/ui[\s/&-]*ux|user experience/i.test(card.textContent)) {
+            return;
+        }
+
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        openHub();
+
+    }, true);
+
+
+    // Back to All Projects
+
+    document.getElementById("ux-back")
+        .addEventListener("click", () => {
+
+            hideDetails();
+
+            hub.hidden = true;
+            work.hidden = false;
+
+            status.hidden = true;
+
+            window.scrollTo(0, 0);
+
+        });
+
+
+    // 3D parallax movement
+
+    stage.addEventListener("pointermove", (e) => {
+
+        if (
+            e.pointerType === "touch" ||
+            matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) return;
+
+        const rect = stage.getBoundingClientRect();
+
+        const x =
+            (e.clientX - rect.left) / rect.width - 0.5;
+
+        const y =
+            (e.clientY - rect.top) / rect.height - 0.5;
+
+        projects.forEach((project, index) => {
+
+            const depth = 18 + index * 5;
+
+            project.style.setProperty(
+                "--ux-x", x * depth + "px"
+            );
+
+            project.style.setProperty(
+                "--ux-y", y * depth + "px"
+            );
+
+            project.style.setProperty(
+                "--ux-rx", -y * 12 + "deg"
+            );
+
+            project.style.setProperty(
+                "--ux-ry", x * 12 + "deg"
+            );
+
+        });
+
+    });
+
+
+    // Reset 3D movement
+
+    stage.addEventListener("pointerleave", () => {
+
+        projects.forEach(project => {
+
+            project.style.setProperty("--ux-x", "0px");
+            project.style.setProperty("--ux-y", "0px");
+
+            project.style.setProperty("--ux-rx", "0deg");
+            project.style.setProperty("--ux-ry", "0deg");
+
+        });
+
+    });
+
+
+    // Open each project
+
+    projects.forEach(project => {
+
+        project.addEventListener("click", () => {
+
+            const id = project.dataset.uxTarget;
+            const detail = document.getElementById(id);
+
+            if (!detail) {
+
+                status.textContent =
+                    "Project details coming soon.";
+
+                status.hidden = false;
+
+                clearTimeout(statusTimer);
+
+                statusTimer = setTimeout(() => {
+                    status.hidden = true;
+                }, 2200);
+
+                return;
+            }
+
+            hideDetails();
+
+            status.hidden = true;
+            hub.hidden = true;
+            detail.hidden = false;
+
+            window.scrollTo(0, 0);
+
+        });
+
+    });
+
+
+    // Return from project details
+
+    document.addEventListener("click", (e) => {
+
+        if (!e.target.closest("[data-ux-back]")) return;
+
+        e.preventDefault();
+
+        openHub();
+
+    });
+
+
+    // Navbar navigation
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                hub.hidden = true;
+                status.hidden = true;
+
+                hideDetails();
+
+            }, true);
+
+        });
+
+})();
+// =========================
+// PARKOUR PROJECT INTERACTION
+// =========================
+
+;(() => {
+
+    const project = document.getElementById("parkour-project");
+
+    if (!project) return;
+
+    const visual = project.querySelector(".pk-hero-visual");
+    const heroImage = visual?.querySelector("img");
+
+    // 3D HERO MOVEMENT
+
+    if (visual && heroImage) {
+
+        visual.addEventListener("pointermove", (e) => {
+
+            if (
+                e.pointerType === "touch" ||
+                matchMedia("(prefers-reduced-motion: reduce)").matches
+            ) return;
+
+            const rect = visual.getBoundingClientRect();
+
+            const x =
+                (e.clientX - rect.left) / rect.width - 0.5;
+
+            const y =
+                (e.clientY - rect.top) / rect.height - 0.5;
+
+            heroImage.style.setProperty(
+                "--pk-rx", `${-y * 20}deg`
+            );
+
+            heroImage.style.setProperty(
+                "--pk-ry", `${x * 25}deg`
+            );
+
+        });
+
+        visual.addEventListener("pointerleave", () => {
+
+            heroImage.style.setProperty("--pk-rx", "0deg");
+            heroImage.style.setProperty("--pk-ry", "0deg");
+
+        });
+
+    }
+
+
+    // IMAGE LIGHTBOX
+
+    const lightbox = document.getElementById("pk-lightbox");
+
+    const preview = document.getElementById(
+        "pk-lightbox-image"
+    );
+
+    const caption = document.getElementById(
+        "pk-lightbox-caption"
+    );
+
+    function openImage(image) {
+
+        if (lightbox.open) return;
+
+        preview.src = image.src;
+        preview.alt = image.alt;
+
+        caption.textContent = image.alt;
+
+        lightbox.showModal();
+
+    }
+
+    project.querySelectorAll("figure img")
+        .forEach(image => {
+
+            image.tabIndex = 0;
+            image.setAttribute("role", "button");
+
+            image.addEventListener("click", () => {
+
+                openImage(image);
+
+            });
+
+            image.addEventListener("keydown", (e) => {
+
+                if (e.key === "Enter" || e.key === " ") {
+
+                    e.preventDefault();
+
+                    openImage(image);
+
+                }
+
+            });
+
+        });
+
+    lightbox.querySelector(".pk-lightbox-close")
+        .addEventListener("click", () => {
+
+            lightbox.close();
+
+        });
+
+    lightbox.addEventListener("click", (e) => {
+
+        if (e.target === lightbox) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+})();
+;(() => {
+
+    const project = document.getElementById("shop-expert-project");
+
+    const lightbox = document.getElementById("se-lightbox");
+
+    const lightboxImage = document.getElementById(
+        "se-lightbox-image"
+    );
+
+    const lightboxCaption = document.getElementById(
+        "se-lightbox-caption"
+    );
+
+    if (!project || !lightbox || !lightboxImage || !lightboxCaption) return;
+
+    const closeButton = lightbox.querySelector(
+        ".se-lightbox-close"
+    );
+
+    const images = project.querySelectorAll(
+        ".se-grid img, .se-presentation img"
+    );
+
+    let lastImage = null;
+
+    images.forEach(image => {
+
+        image.tabIndex = 0;
+
+        image.setAttribute("role", "button");
+
+        image.setAttribute(
+            "aria-label",
+            "View " + image.alt
+        );
+
+        function openImage() {
+
+            lastImage = image;
+
+            lightboxImage.src = image.currentSrc || image.src;
+
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = image.alt;
+
+            if (!lightbox.open) {
+                lightbox.showModal();
+            }
+
+        }
+
+        image.addEventListener("click", openImage);
+
+        image.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                openImage();
+
+            }
+
+        });
+
+    });
+
+
+    closeButton.addEventListener("click", () => {
+
+        lightbox.close();
+
+    });
+
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+
+    lightbox.addEventListener("close", () => {
+
+        lightboxImage.removeAttribute("src");
+
+        if (lastImage && !project.hidden) {
+
+            lastImage.focus();
+
+        }
+
+    });
+
+})();
+;(() => {
+
+    const project = document.getElementById(
+        "you-matter-project"
+    );
+
+    const lightbox = document.getElementById(
+        "ym-lightbox"
+    );
+
+    const lightboxImage = document.getElementById(
+        "ym-lightbox-image"
+    );
+
+    const lightboxCaption = document.getElementById(
+        "ym-lightbox-caption"
+    );
+
+    if (!project || !lightbox ||
+        !lightboxImage || !lightboxCaption) return;
+
+
+    let lastImage = null;
+
+    const images = project.querySelectorAll(
+        ".ym-research img, .ym-pair img, " +
+        ".ym-devices img, .ym-final-mockup"
+    );
+
+
+    images.forEach(image => {
+
+        image.tabIndex = 0;
+
+        image.setAttribute("role", "button");
+
+        image.setAttribute(
+            "aria-label",
+            "View " + image.alt
+        );
+
+
+        function openImage() {
+
+            lastImage = image;
+
+            lightboxImage.src = image.currentSrc || image.src;
+
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = image.alt;
+
+            if (!lightbox.open) {
+                lightbox.showModal();
+            }
+
+        }
+
+        image.addEventListener("click", openImage);
+
+        image.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                openImage();
+
+            }
+
+        });
+
+    });
+
+
+    lightbox.querySelector(".ym-lightbox-close")
+        .addEventListener("click", () => {
+
+            lightbox.close();
+
+        });
+
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+
+    lightbox.addEventListener("close", () => {
+
+        lightboxImage.removeAttribute("src");
+
+        if (lastImage && !project.hidden) {
+
+            lastImage.focus();
+
+        }
+
+    });
+
+})();
+;(() => {
+
+    const project = document.getElementById(
+        "fruvia-web-project"
+    );
+
+    const lightbox = document.getElementById(
+        "fw-lightbox"
+    );
+
+    const lightboxImage = document.getElementById(
+        "fw-lightbox-image"
+    );
+
+    const lightboxCaption = document.getElementById(
+        "fw-lightbox-caption"
+    );
+
+    if (!project || !lightbox ||
+        !lightboxImage || !lightboxCaption) return;
+
+
+    let lastImage = null;
+
+    const images = project.querySelectorAll(
+        "figure img, .fw-final-image"
+    );
+
+
+    images.forEach(image => {
+
+        image.tabIndex = 0;
+
+        image.setAttribute("role", "button");
+
+        image.setAttribute(
+            "aria-label",
+            "View " + image.alt
+        );
+
+
+        function openImage() {
+
+            lastImage = image;
+
+            lightboxImage.src = image.currentSrc || image.src;
+
+            lightboxImage.alt = image.alt;
+
+            lightboxCaption.textContent = image.alt;
+
+            lightbox.classList.toggle(
+                "fw-long-image",
+                image.classList.contains("fw-long") ||
+                image.closest(".fw-homepage") !== null
+            );
+
+            if (!lightbox.open) {
+                lightbox.showModal();
+            }
+
+            lightbox.scrollTop = 0;
+
+        }
+
+
+        image.addEventListener("click", openImage);
+
+        image.addEventListener("keydown", event => {
+
+            if (event.key === "Enter" || event.key === " ") {
+
+                event.preventDefault();
+
+                openImage();
+
+            }
+
+        });
+
+    });
+
+
+    lightbox.querySelector(".fw-lightbox-close")
+        .addEventListener("click", () => {
+
+            lightbox.close();
+
+        });
+
+
+    lightbox.addEventListener("click", event => {
+
+        if (event.target === lightbox) {
+
+            lightbox.close();
+
+        }
+
+    });
+
+
+    lightbox.addEventListener("close", () => {
+
+        lightboxImage.removeAttribute("src");
+
+        lightbox.classList.remove("fw-long-image");
+
+        if (lastImage && !project.hidden) {
+
+            lastImage.focus();
+
+        }
+
+    });
+
+})();
+;(() => {
+
+    const section = document.getElementById(
+        "motion-lab-project"
+    );
+
+    const stage = document.getElementById("ml-stage");
+
+    const container = document.getElementById("ml-videos");
+
+    const player = document.getElementById("ml-player");
+
+    const mainVideo = document.getElementById("ml-main-video");
+
+    const playButton = document.getElementById("ml-play");
+
+    const errorText = document.getElementById("ml-error");
+
+    const work = document.getElementById("work");
+
+    const pauseButton = document.getElementById(
+        "ml-pause-orbit"
+    );
+
+    const mobile = window.matchMedia("(max-width: 850px)");
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    if (!section || !stage || !container ||
+        !player || !mainVideo || !work) return;
+
+    if (section.dataset.mlInitialized) return;
+
+    section.dataset.mlInitialized = "true";
+
+
+    // ==============================
+    // VIDEO FILES
+    // ==============================
+
+   const videos = [
+
+    {
+        title: "Motion Animation",
+        description: "Shape and motion study",
+        file: "Comp 1 (2).mp4"
+    },
+
+    {
+        title: "Kinetic Typography",
+        description: "Animated typography",
+        file: "Comp 1.mp4"
+    },
+
+    {
+        title: "DMC Drama Promo",
+        description: "Motion graphics promo",
+        file: "dmc drama promo.mp4"
+    },
+
+    {
+        title: "Dubai Earth",
+        description: "Travel motion graphics",
+        file: "dubai earth.mp4"
+    },
+
+    {
+        title: "Hello Spring",
+        description: "Typography animation",
+        file: "finish.mp4"
+    },
+
+    {
+        title: "AOU Animation",
+        description: "Illustration and animation",
+        file: "JURY.mp4"
+    },
+
+    {
+        title: "Logo Animation",
+        description: "Animated visual identity",
+        file: "LOGO ANIMATION.mp4"
+    },
+
+    {
+        title: "Brand Motion",
+        description: "Logo and graphic animation",
+        file: "maram 1.mp4"
+    },
+
+    {
+        title: "Motion Design Study",
+        description: "Animation project",
+        file: "mta 23511529.mp4"
+    },
+
+    {
+        title: "Welcome Animation",
+        description: "Animated title design",
+        file: "VID-20250326-WA0000.mp4"
+    }
+
+];
+
+
+    let selected = 0;
+
+    let angle = -Math.PI / 2;
+
+    let lastTime = 0;
+
+    let orbitPaused = reducedMotion.matches;
+
+    let hovering = false;
+
+    let flying = false;
+
+    let flightAnimation = null;
+
+    let animationFrame = null;
+
+    const cards = [];
+
+
+    // ==============================
+    // LOAD VIDEO
+    // ==============================
+
+    function loadVideo(videoElement, item, onError) {
+
+        videoElement.pause();
+
+        videoElement.removeAttribute("src");
+
+        videoElement.replaceChildren();
+
+        const files = [
+            item.file,
+            item.fallback
+        ].filter(Boolean);
+
+        files.forEach((file, index) => {
+
+            const source = document.createElement("source");
+
+            source.src = "assets/cv/" + encodeURIComponent(file);
+
+            if (index === files.length - 1 && onError) {
+
+                source.addEventListener("error", onError, {
+                    once: true
+                });
+
+            }
+
+            videoElement.appendChild(source);
+
+        });
+
+        videoElement.load();
+
+    }
+
+
+    // ==============================
+    // CREATE 10 VIDEO THUMBNAILS
+    // ==============================
+
+    function createCards() {
+
+        if (cards.length) return;
+
+        videos.forEach((item, index) => {
+
+            const card = document.createElement("button");
+
+            card.type = "button";
+
+            card.className = "ml-video-card";
+
+            card.setAttribute("aria-label", item.title);
+
+            card.setAttribute("aria-pressed", "false");
+
+
+            const preview = document.createElement("video");
+
+            preview.muted = true;
+
+            preview.defaultMuted = true;
+
+            preview.loop = true;
+
+            preview.playsInline = true;
+
+            preview.preload = "metadata";
+
+            loadVideo(preview, item);
+
+
+            const name = document.createElement("span");
+
+            name.className = "ml-card-name";
+
+            name.textContent = item.title;
+
+
+            card.append(preview, name);
+
+            container.appendChild(card);
+
+            cards.push(card);
+
+
+            // Hover preview
+
+            card.addEventListener("mouseenter", () => {
+
+                hovering = true;
+
+                preview.play().catch(() => {});
+
+            });
+
+            card.addEventListener("mouseleave", () => {
+
+                hovering = false;
+
+                preview.pause();
+
+            });
+
+
+            // Keyboard preview
+
+            card.addEventListener("focus", () => {
+
+                hovering = true;
+
+            });
+
+            card.addEventListener("blur", () => {
+
+                hovering = false;
+
+                preview.pause();
+
+            });
+
+
+            // Click video
+
+            card.addEventListener("click", () => {
+
+                selectVideo(index, true, card);
+
+            });
+
+        });
+
+    }
+
+
+    // ==============================
+    // VIDEO ORBIT MOVEMENT
+    // ==============================
+
+    function positionCards() {
+
+        if (mobile.matches) return;
+
+        const width = stage.clientWidth;
+
+        const height = stage.clientHeight;
+
+        if (!width || !height || !cards.length) return;
+
+        const cardWidth = cards[0].offsetWidth;
+
+        const cardHeight = cards[0].offsetHeight;
+
+        const radiusX = width / 2 - cardWidth / 2 - 12;
+
+        const radiusY = height / 2 - cardHeight / 2 - 12;
+
+
+        cards.forEach((card, index) => {
+
+            if (card.classList.contains("ml-flying")) return;
+
+            const position =
+                angle + index * (Math.PI * 2 / videos.length);
+
+            const cos = Math.cos(position);
+
+            const sin = Math.sin(position);
+
+
+            // Rounded rectangular orbit
+
+            const x = Math.sign(cos) *
+                Math.pow(Math.abs(cos), 0.65);
+
+            const y = Math.sign(sin) *
+                Math.pow(Math.abs(sin), 0.65);
+
+
+            card.style.left =
+                width / 2 + x * radiusX + "px";
+
+            card.style.top =
+                height / 2 + y * radiusY + "px";
+
+        });
+
+    }
+
+
+    function animate(time) {
+
+        if (section.hidden) {
+
+            animationFrame = null;
+
+            lastTime = 0;
+
+            return;
+
+        }
+
+        const delta = lastTime
+            ? Math.min(time - lastTime, 40)
+            : 0;
+
+        lastTime = time;
+
+
+        if (
+            !orbitPaused &&
+            !hovering &&
+            !flying &&
+            !mobile.matches &&
+            !reducedMotion.matches
+        ) {
+
+            angle += delta * 0.000095;
+
+        }
+
+        positionCards();
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+
+    function startOrbit() {
+
+        if (animationFrame !== null) return;
+
+        lastTime = 0;
+
+        animationFrame = requestAnimationFrame(animate);
+
+    }
+
+
+    // ==============================
+    // FLY VIDEO TO THE CENTER
+    // ==============================
+
+    function flyToCenter(card) {
+
+        if (!card || mobile.matches ||
+            reducedMotion.matches || !card.animate) return;
+
+        if (flightAnimation) {
+
+            flightAnimation.cancel();
+
+        }
+
+        const cardRect = card.getBoundingClientRect();
+
+        const playerRect = player.getBoundingClientRect();
+
+        const dx =
+            playerRect.left + playerRect.width / 2 -
+            cardRect.left - cardRect.width / 2;
+
+        const dy =
+            playerRect.top + playerRect.height / 2 -
+            cardRect.top - cardRect.height / 2;
+
+        const scale = playerRect.width / cardRect.width;
+
+        flying = true;
+
+        card.classList.add("ml-flying");
+
+
+        const animation = card.animate([
+
+            {
+                transform: "translate(-50%, -50%) scale(1)",
+                opacity: 1
+            },
+
+            {
+                transform:
+                    "translate(-50%, -50%) " +
+                    "translate(" + dx + "px, " + dy + "px) " +
+                    "scale(" + scale + ")",
+
+                opacity: 0.15
+            }
+
+        ], {
+
+            duration: 700,
+
+            easing: "cubic-bezier(0.22, 1, 0.36, 1)"
+
+        });
+
+
+        flightAnimation = animation;
+
+        function finish() {
+
+            card.classList.remove("ml-flying");
+
+            if (flightAnimation === animation) {
+
+                flightAnimation = null;
+
+                flying = false;
+
+            }
+
+            positionCards();
+
+        }
+
+        animation.onfinish = finish;
+
+        animation.oncancel = finish;
+
+    }
+
+
+    // ==============================
+    // SELECT & PLAY VIDEO
+    // ==============================
+
+    function selectVideo(index, autoplay = false, card = null) {
+
+        selected =
+            (index + videos.length) % videos.length;
+
+        const item = videos[selected];
+
+
+        cards.forEach((videoCard, i) => {
+
+            videoCard.classList.toggle(
+                "active",
+                i === selected
+            );
+
+            videoCard.setAttribute(
+                "aria-pressed",
+                String(i === selected)
+            );
+
+            videoCard.querySelector("video").pause();
+
+        });
+
+
+        document.getElementById("ml-title").textContent =
+            item.title;
+
+        document.getElementById("ml-description").textContent =
+            item.description;
+
+        document.getElementById("ml-counter").textContent =
+            String(selected + 1).padStart(2, "0") +
+            " / " +
+            String(videos.length).padStart(2, "0");
+
+
+        errorText.hidden = true;
+
+        playButton.hidden = false;
+
+
+        loadVideo(mainVideo, item, () => {
+
+            errorText.hidden = false;
+
+        });
+
+        mainVideo.muted = false;
+
+
+        if (card) {
+
+            flyToCenter(card);
+
+        }
+
+
+        if (autoplay) {
+
+            playCurrent();
+
+        }
+
+    }
+
+
+    // ==============================
+    // PLAY AND PAUSE
+    // ==============================
+
+    function playCurrent() {
+
+        mainVideo.play().catch(() => {
+
+            playButton.hidden = false;
+
+        });
+
+    }
+
+
+    playButton.addEventListener("click", playCurrent);
+
+    document.getElementById("ml-watch")
+        .addEventListener("click", playCurrent);
+
+
+    mainVideo.addEventListener("playing", () => {
+
+        playButton.hidden = true;
+
+        errorText.hidden = true;
+
+        const music = document.getElementById("bgMusic");
+
+        if (music) music.pause();
+
+    });
+
+
+    mainVideo.addEventListener("pause", () => {
+
+        playButton.hidden = false;
+
+    });
+
+
+    mainVideo.addEventListener("ended", () => {
+
+        playButton.hidden = false;
+
+    });
+
+
+    mainVideo.addEventListener("error", () => {
+
+        errorText.hidden = false;
+
+    });
+
+
+    // ==============================
+    // PREVIOUS AND NEXT
+    // ==============================
+
+    document.getElementById("ml-prev")
+        .addEventListener("click", () => {
+
+            const index =
+                (selected - 1 + videos.length) % videos.length;
+
+            selectVideo(index, true, cards[index]);
+
+        });
+
+
+    document.getElementById("ml-next")
+        .addEventListener("click", () => {
+
+            const index =
+                (selected + 1) % videos.length;
+
+            selectVideo(index, true, cards[index]);
+
+        });
+
+
+    // ==============================
+    // PAUSE ORBIT
+    // ==============================
+
+    function updateOrbitButton() {
+
+        pauseButton.textContent = orbitPaused
+            ? "Resume orbit"
+            : "Pause orbit";
+
+    }
+
+    updateOrbitButton();
+
+    pauseButton.addEventListener("click", () => {
+
+        orbitPaused = !orbitPaused;
+
+        updateOrbitButton();
+
+    });
+
+
+    // ==============================
+    // OPEN FROM ALL PROJECTS
+    // ==============================
+
+    function openMotionLab() {
+
+        work.hidden = true;
+
+        section.hidden = false;
+
+        const footer = document.getElementById("site-footer");
+
+        if (footer) footer.hidden = false;
+
+        if (!cards.length) {
+
+            createCards();
+
+            selectVideo(0);
+
+        }
+
+        positionCards();
+
+        startOrbit();
+
+        window.scrollTo(0, 0);
+
+    }
+
+
+   window.addEventListener("click", event => {
+
+    const card = event.target.closest("[data-motion-lab]");
+
+    if (!card) return;
+
+    event.preventDefault();
+    event.stopImmediatePropagation();
+
+    openMotionLab();
+
+}, true);
+
+    // ==============================
+    // BACK TO PROJECTS
+    // ==============================
+
+    function closeMotionLab() {
+
+        mainVideo.pause();
+
+        cards.forEach(card => {
+
+            card.querySelector("video").pause();
+
+        });
+
+        if (flightAnimation) flightAnimation.cancel();
+
+        hovering = false;
+
+        section.hidden = true;
+
+        if (animationFrame !== null) {
+
+            cancelAnimationFrame(animationFrame);
+
+            animationFrame = null;
+
+        }
+
+        lastTime = 0;
+
+    }
+
+
+    document.getElementById("ml-back")
+        .addEventListener("click", () => {
+
+            closeMotionLab();
+
+            work.hidden = false;
+
+            window.scrollTo(0, 0);
+
+        });
+
+
+    document.querySelectorAll(".portfolio-nav a")
+        .forEach(link => {
+
+            link.addEventListener("click", () => {
+
+                if (!section.hidden) {
+
+                    closeMotionLab();
+
+                }
+
+            });
+
+        });
+
+
+    window.addEventListener("resize", positionCards);
+
+})();
+;(() => {
+
+    const video = document.getElementById("ml-main-video");
+    const status = document.getElementById("ml-watch");
+    const statusText = document.getElementById("ml-status-text");
+
+    if (!video || !status || !statusText) return;
+
+    function updateStatus(text, playing = false) {
+
+        statusText.textContent = text;
+
+        status.classList.toggle("is-playing", playing);
+
+    }
+
+    video.addEventListener("playing", () => {
+        updateStatus("NOW WATCHING", true);
+    });
+
+    video.addEventListener("pause", () => {
+        updateStatus(
+            video.currentTime > 0 ? "PAUSED" : "READY TO WATCH"
+        );
+    });
+
+    video.addEventListener("ended", () => {
+        updateStatus("FINISHED");
+    });
+
+    video.addEventListener("loadstart", () => {
+        updateStatus("LOADING VIDEO");
+    });
+
+    video.addEventListener("loadeddata", () => {
+        if (video.paused) {
+            updateStatus("READY TO WATCH");
+        }
+    });
+
+    video.addEventListener("error", () => {
+        updateStatus("VIDEO UNAVAILABLE");
+    });
+
+})();
+// ==================================
+// ART IN MOTION
+// ==================================
+
+;(() => {
+
+    function initArtGallery() {
+
+        const gallery = document.getElementById("art-motion-gallery");
+        const work = document.getElementById("work");
+
+        if (!gallery || !work || gallery.dataset.ready) return;
+
+        gallery.dataset.ready = "true";
+
+        const get = id => document.getElementById(id);
+
+        const pages = {
+
+            home: get("am-home"),
+            motif: get("am-motif"),
+            paint: get("am-paint")
+
+        };
+
+        const motifs = [
+
+            {
+                src: "assets/motif/Untitled-2-02.jpg",
+                title: "Framed medallion"
+            },
+
+            {
+                src: "assets/motif/Untitled-2-03.jpg",
+                title: "Open wreath"
+            },
+
+            {
+                src: "assets/motif/Untitled-2-04.jpg",
+                title: "Rose & Lion"
+            },
+
+            {
+                src: "assets/motif/Untitled-22-03.jpg",
+                title: "Interlaced medallion"
+            }
+
+        ];
+
+        const paints = [
+
+            {
+                src: "assets/paint repaimt/Screenshot 2026-10-02 180820.png",
+                title: "Pencil study"
+            },
+
+            {
+                src: "assets/paint repaimt/Screenshot 2026-10-02 180828.png",
+                title: "Line & shading"
+            },
+
+            {
+                src: "assets/paint repaimt/Screenshot 2026-10-02 180833.png",
+                title: "Color exploration"
+            },
+
+            {
+                src: "assets/paint repaimt/Screenshot 2026-10-02 180838.png",
+                title: "Final repaint"
+            }
+
+        ];
+
+        let currentPage = "home";
+
+        let selected = 0;
+        let paintIndex = 0;
+
+        let angle = 0.35;
+
+        let paused = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        let animationID = 0;
+        let lastTime = 0;
+
+        let paintTimer = null;
+
+        const orbit = get("am-orbit");
+
+        const positions = motifs.map(() => ({
+
+            x: 0,
+            y: 0,
+            scale: 0.5,
+            rotation: 0
+
+        }));
+
+
+        // CREATE MOTIF CARDS
+
+        const cards = motifs.map((motif, index) => {
+
+            const card = document.createElement("button");
+
+            card.className = "am-orbit-card";
+            card.type = "button";
+
+            const image = document.createElement("img");
+
+            image.src = motif.src;
+            image.alt = motif.title;
+
+            card.appendChild(image);
+
+            card.addEventListener("click", () => {
+
+                if (selected === index) {
+
+                    openLightbox(motif.src, motif.title);
+
+                } else {
+
+                    selectMotif(index);
+
+                }
+
+            });
+
+            orbit.appendChild(card);
+
+            return card;
+
+        });
+
+
+        // SELECT MOTIF
+
+        function selectMotif(index) {
+
+            selected =
+                (index + motifs.length) % motifs.length;
+
+            cards.forEach((card, i) => {
+
+                card.classList.toggle("active", i === selected);
+
+                card.setAttribute("aria-pressed", i === selected);
+
+            });
+
+            get("am-motif-title").textContent =
+                motifs[selected].title;
+
+            get("am-motif-counter").textContent =
+                String(selected + 1).padStart(2, "0") + " / 04";
+
+        }
+
+
+        // ORBIT ANIMATION
+
+        function animateOrbit(time) {
+
+            if (gallery.hidden || currentPage !== "motif") {
+
+                animationID = 0;
+
+                return;
+
+            }
+
+            const dt = Math.min(
+                (time - lastTime) / 1000,
+                0.05
+            ) || 0.016;
+
+            lastTime = time;
+
+            if (
+                !paused &&
+                !orbit.matches(":hover") &&
+                !get("am-lightbox").open
+            ) {
+
+                angle += dt * 0.24;
+
+            }
+
+            const others = cards
+                .map((_, i) => i)
+                .filter(i => i !== selected);
+
+            const width = orbit.clientWidth;
+            const height = orbit.clientHeight;
+
+            const mobile = width < 600;
+
+            cards.forEach((card, i) => {
+
+                const active = i === selected;
+
+                const a =
+                    angle +
+                    others.indexOf(i) * Math.PI * 2 / 3;
+
+                const target = {
+
+                    x: active ? 0 :
+                        Math.cos(a) * width *
+                        (mobile ? 0.30 : 0.37),
+
+                    y: active ? 0 :
+                        Math.sin(a) * height * 0.31,
+
+                    scale: active ? 1 :
+                        mobile ? 0.43 : 0.55,
+
+                    rotation: active ? 0 :
+                        Math.cos(a) * 13
+
+                };
+
+                const p = positions[i];
+
+                const easing = 1 - Math.exp(-dt * 8);
+
+                Object.keys(target).forEach(key => {
+
+                    p[key] +=
+                        (target[key] - p[key]) * easing;
+
+                });
+
+                card.style.transform = `
+                    translate(-50%, -50%)
+                    translate(${p.x}px, ${p.y}px)
+                    rotate(${p.rotation}deg)
+                    scale(${p.scale})
+                `;
+
+                card.style.zIndex =
+                    active ? 8 : 3 + Math.round(Math.sin(a));
+
+            });
+
+            animationID =
+                requestAnimationFrame(animateOrbit);
+
+        }
+
+        get("am-prev").onclick = () => {
+
+            selectMotif(selected - 1);
+
+        };
+
+        get("am-next").onclick = () => {
+
+            selectMotif(selected + 1);
+
+        };
+
+        function updatePauseLabel() {
+
+            get("am-pause").textContent =
+                paused ? "▶ Resume orbit" : "Ⅱ Pause orbit";
+
+        }
+
+        get("am-pause").onclick = () => {
+
+            paused = !paused;
+
+            updatePauseLabel();
+
+        };
+
+        updatePauseLabel();
+
+        selectMotif(0);
+
+
+        // PAINT FILMSTRIP
+
+        const film = get("am-film");
+
+        paints.forEach((paint, index) => {
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            const img = document.createElement("img");
+
+            img.src = paint.src;
+            img.alt = paint.title;
+
+            const label = document.createElement("span");
+
+            label.textContent = paint.title;
+
+            button.append(img, label);
+
+            button.onclick = () => {
+
+                stopProcess();
+
+                selectPaint(index);
+
+            };
+
+            film.appendChild(button);
+
+        });
+
+
+        // SELECT PAINT
+
+        function selectPaint(index) {
+
+            paintIndex = Math.max(0, Math.min(3, index));
+
+            const paint = paints[paintIndex];
+
+            const image = get("am-main-paint");
+
+            image.classList.remove("am-enter");
+
+            image.src = paint.src;
+            image.alt = paint.title;
+
+            void image.offsetWidth;
+
+            image.classList.add("am-enter");
+
+            get("am-paint-title").textContent = paint.title;
+
+            get("am-paint-label").textContent = paint.title;
+
+            get("am-paint-counter").textContent =
+                String(paintIndex + 1).padStart(2, "0") + " / 04";
+
+            get("am-scrub").value = paintIndex;
+
+            Array.from(film.children).forEach((button, i) => {
+
+                button.classList.toggle(
+                    "active",
+                    i === paintIndex
+                );
+
+            });
+
+        }
+
+
+        // PLAY PAINTING PROCESS
+
+        function stopProcess() {
+
+            clearInterval(paintTimer);
+
+            paintTimer = null;
+
+            get("am-play").textContent = "▶ Play process";
+
+        }
+
+        get("am-play").onclick = () => {
+
+            if (paintTimer) {
+
+                stopProcess();
+
+                return;
+
+            }
+
+            if (paintIndex === 3) {
+
+                selectPaint(0);
+
+            }
+
+            get("am-play").textContent = "Ⅱ Pause process";
+
+            paintTimer = setInterval(() => {
+
+                if (paintIndex >= 3) {
+
+                    stopProcess();
+
+                    return;
+
+                }
+
+                selectPaint(paintIndex + 1);
+
+            }, 1500);
+
+        };
+
+        get("am-scrub").oninput = event => {
+
+            stopProcess();
+
+            selectPaint(Number(event.target.value));
+
+        };
+
+        selectPaint(0);
+
+
+        // IMAGE LIGHTBOX
+
+        const lightbox = get("am-lightbox");
+
+        function openLightbox(src, title) {
+
+            stopProcess();
+
+            get("am-large").src = src;
+
+            get("am-large").alt = title;
+
+            get("am-caption").textContent = title;
+
+            lightbox.showModal();
+
+        }
+
+        get("am-close").onclick = () => {
+
+            lightbox.close();
+
+        };
+
+        lightbox.addEventListener("click", event => {
+
+            if (event.target === lightbox) {
+
+                lightbox.close();
+
+            }
+
+        });
+
+        get("am-main-paint").onclick = () => {
+
+            openLightbox(
+                paints[paintIndex].src,
+                paints[paintIndex].title
+            );
+
+        };
+
+        get("am-reference").onclick = () => {
+
+            openLightbox(
+                "assets/paint repaimt/Screenshot 2026-10-02 180803.png",
+                "Reference artwork"
+            );
+
+        };
+
+
+        // SHOW PAGE
+
+        function showPage(page) {
+
+            stopProcess();
+
+            cancelAnimationFrame(animationID);
+
+            animationID = 0;
+
+            currentPage = page;
+
+            Object.keys(pages).forEach(key => {
+
+                pages[key].hidden = key !== page;
+
+            });
+
+            if (page === "motif") {
+
+                lastTime = 0;
+
+                animationID =
+                    requestAnimationFrame(animateOrbit);
+
+            }
+
+            window.scrollTo(0, 0);
+
+        }
+
+
+        // OPEN ART GALLERY CARD
+
+        window.addEventListener("click", event => {
+
+            const card =
+                event.target.closest?.("[data-art-gallery]");
+
+            if (!card) return;
+
+            event.preventDefault();
+
+            event.stopImmediatePropagation();
+
+            work.hidden = true;
+
+            gallery.hidden = false;
+
+            showPage("home");
+
+        }, true);
+
+
+        // OPEN MOTIF / PAINT
+
+        gallery.querySelectorAll("[data-am-open]")
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    showPage(button.dataset.amOpen);
+
+                };
+
+            });
+
+
+        // CLOSE GALLERY
+
+        function closeGallery(backToWork) {
+
+            stopProcess();
+
+            cancelAnimationFrame(animationID);
+
+            animationID = 0;
+
+            if (lightbox.open) {
+
+                lightbox.close();
+
+            }
+
+            gallery.hidden = true;
+
+            if (backToWork) {
+
+                work.hidden = false;
+
+                window.scrollTo(0, 0);
+
+            }
+
+        }
+
+
+        // BACK BUTTONS
+
+        gallery.querySelectorAll("[data-am-back]")
+            .forEach(button => {
+
+                button.onclick = () => {
+
+                    if (button.dataset.amBack === "work") {
+
+                        closeGallery(true);
+
+                    } else {
+
+                        showPage("home");
+
+                    }
+
+                };
+
+            });
+
+
+        // EXISTING SITE NAVIGATION
+
+        window.addEventListener("click", event => {
+
+            if (
+                !gallery.hidden &&
+                event.target.closest?.(
+                    ".portfolio-nav a, .portfolio-nav button"
+                )
+            ) {
+
+                closeGallery(false);
+
+            }
+
+        }, true);
+
+    }
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initArtGallery
+        );
+
+    } else {
+
+        initArtGallery();
+
+    }
+
+})();
