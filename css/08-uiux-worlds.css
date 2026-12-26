@@ -1,0 +1,502 @@
+/* PORTO — css/08-uiux-worlds.css */
+/* =========================
+   UI / UX — DIGITAL WORLDS
+========================= */
+
+#uiux-projects {
+    background:
+        radial-gradient(ellipse at 15% 40%, #e56fc71a, transparent 45%),
+        radial-gradient(ellipse at 85% 70%, #65e5ff15, transparent 45%),
+        #191622;
+
+    color: #f5f2f3;
+    overflow: hidden;
+    padding: 30px 0 60px;
+}
+
+#uiux-projects[hidden],
+#ux-status[hidden] {
+    display: none !important;
+}
+
+.ux-container {
+    width: 91%;
+    max-width: 1440px;
+    margin: auto;
+}
+
+/* Back button */
+
+.ux-back {
+    background: none;
+    border: none;
+    color: #ccc5d4;
+    cursor: pointer;
+}
+
+.ux-back span {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #82e8eb;
+    color: #17141e;
+    font-size: 21px;
+    margin-right: 8px;
+}
+
+/* Page title */
+
+.ux-page-title {
+    font-size: clamp(35px, 5vw, 75px);
+    font-weight: 800;
+    line-height: 1.15;
+    padding: 15px 0 30px;
+    border-bottom: 1px solid #ffffff25;
+    margin: 0;
+}
+
+.ux-page-title em {
+    color: #82e8eb;
+    font-family: Georgia, serif;
+    font-weight: 400;
+    margin-left: 20px;
+}
+
+/* Main scene */
+
+.ux-stage {
+    position: relative;
+    height: clamp(580px, 54vw, 780px);
+    perspective: 1200px;
+    isolation: isolate;
+
+    background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+
+    background-size: 55px 55px;
+}
+
+/* Orbit lines */
+
+.ux-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    height: 65%;
+    border: 1.5px solid;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.ux-orbit-pink {
+    border-color: #ff64bd70;
+    transform: translate(-50%, -50%) rotate(18deg);
+}
+
+.ux-orbit-cyan {
+    border-color: #65e5ff70;
+    transform: translate(-50%, -50%) rotate(-22deg);
+}
+
+.ux-orbit-green {
+    border-color: #bfff4030;
+    transform: translate(-50%, -50%) rotate(-8deg);
+}
+
+/* Central chrome portal */
+
+.ux-portal {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(180px, 20vw, 290px);
+    aspect-ratio: 1;
+
+    transform: translate(-50%, -50%);
+
+    border-radius: 50%;
+    padding: 12px;
+
+    background: conic-gradient(
+        #e7b6e6,
+        #71617e,
+        #a1fff0,
+        #3f354c,
+        #e6b2f7,
+        #e7b6e6
+    );
+
+    box-shadow:
+        0 0 25px #c396ed65,
+        0 0 70px #b079eb30,
+        inset 0 0 15px #ffffff55;
+
+    animation: uxPortalGlow 4s ease-in-out infinite;
+}
+
+.ux-portal-inner {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(circle, #201a2d, #121018);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    box-shadow: inset 0 0 30px #ab8ddd30;
+}
+
+.ux-portal-inner strong {
+    font-size: clamp(22px, 2.5vw, 36px);
+    color: white;
+}
+
+.ux-portal-inner em {
+    font-family: Georgia, serif;
+    font-size: clamp(24px, 2.8vw, 40px);
+    color: #dcb3ff;
+}
+
+.ux-portal-inner small {
+    font-size: 10px;
+    color: #b8adca;
+    margin-top: 15px;
+}
+
+@keyframes uxPortalGlow {
+
+    0%, 100% {
+        box-shadow: 0 0 25px #c396ed65;
+    }
+
+    50% {
+        box-shadow: 0 0 55px #b98cff90;
+    }
+
+}
+
+/* Floating projects */
+
+.ux-project {
+    --ux-accent: #fff;
+
+    position: absolute;
+    width: 38%;
+    height: 48%;
+
+    display: block;
+    background: transparent;
+    border: none;
+    padding: 0;
+
+    color: white;
+    text-align: left;
+    cursor: pointer;
+    overflow: visible;
+}
+
+.ux-project:hover {
+    z-index: 10;
+}
+
+.ux-project:focus-visible {
+    outline: 2px solid var(--ux-accent);
+    outline-offset: 8px;
+    border-radius: 10px;
+}
+
+.ux-parkour {
+    --ux-accent: #e56fc7;
+    top: 2%;
+    left: 0;
+}
+
+.ux-shop {
+    --ux-accent: #b8d7b0;
+    top: 2%;
+    right: 0;
+}
+
+.ux-matter {
+    --ux-accent: #e6b7a0;
+    bottom: 0;
+    left: 0;
+}
+
+.ux-fruvia {
+    --ux-accent: #f28ab8;
+    bottom: 0;
+    right: 0;
+}
+
+/* Project names */
+
+.ux-information {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: 9;
+    pointer-events: none;
+}
+
+.ux-information small {
+    display: block;
+    font-size: 11px;
+    color: var(--ux-accent);
+    font-weight: 700;
+}
+
+.ux-information strong {
+    display: block;
+    font-size: clamp(23px, 2.5vw, 35px);
+    line-height: 1.2;
+    margin: 5px 0;
+}
+
+.ux-information > span {
+    display: block;
+    color: var(--ux-accent);
+    font-size: 14px;
+    transition: transform .3s;
+}
+
+.ux-project:hover .ux-information > span {
+    transform: translateX(7px);
+}
+
+.ux-parkour .ux-information {
+    top: 0;
+    bottom: auto;
+}
+
+.ux-shop .ux-information,
+.ux-fruvia .ux-information {
+    right: 0;
+    left: auto;
+    text-align: right;
+}
+
+/* Device movement */
+
+.ux-art {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 75px;
+
+    display: block;
+
+    transform:
+        translate3d(
+            var(--ux-x, 0px),
+            var(--ux-y, 0px),
+            0
+        )
+        rotateX(var(--ux-rx, 0deg))
+        rotateY(var(--ux-ry, 0deg))
+        scale(var(--ux-scale, 1));
+
+    transition: transform .25s ease-out;
+    pointer-events: none;
+}
+
+.ux-project:hover .ux-art {
+    --ux-scale: 1.08;
+
+    filter: drop-shadow(
+        0 0 15px var(--ux-accent)
+    );
+}
+
+.ux-parkour .ux-art {
+    top: 65px;
+    bottom: 0;
+}
+
+.ux-float {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+
+    animation: uxFloat 5s ease-in-out infinite;
+    filter: drop-shadow(0 20px 15px #0007);
+}
+
+.ux-float img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.ux-shop .ux-float {
+    animation-delay: -1.5s;
+}
+
+.ux-matter .ux-float {
+    animation-delay: -2.5s;
+}
+
+.ux-fruvia .ux-float {
+    animation-delay: -3.5s;
+}
+
+@keyframes uxFloat {
+
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+
+}
+
+/* Shop Expert mobile devices */
+
+.ux-shop .ux-phone-left {
+    width: 43%;
+    left: 6%;
+    top: 5%;
+    height: 90%;
+    z-index: 1;
+}
+
+.ux-shop .ux-phone-center {
+    width: 43%;
+    left: 28.5%;
+    height: 100%;
+    z-index: 3;
+}
+
+.ux-shop .ux-phone-right {
+    width: 43%;
+    right: 6%;
+    top: 5%;
+    height: 90%;
+    z-index: 2;
+}
+
+/* Fruvia devices */
+
+.ux-fruvia .ux-fruvia-tablet {
+    width: 92%;
+    height: 100%;
+    left: 0;
+}
+
+.ux-fruvia .ux-fruvia-phone {
+    width: 38%;
+    height: 75%;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+}
+
+/* Temporary status */
+
+#ux-status {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 15px 24px;
+    border: 1px solid #82e8eb;
+    background: #201b2c;
+    border-radius: 15px;
+    color: white;
+    z-index: 100;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .ux-page-title em {
+        display: block;
+        margin-left: 0;
+    }
+
+    .ux-stage {
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .ux-orbit {
+        display: none;
+    }
+
+    .ux-portal {
+        position: relative;
+        grid-column: 1 / -1;
+        top: auto;
+        left: auto;
+        transform: none;
+        margin: 0 auto 35px;
+    }
+
+    .ux-project {
+        position: relative;
+        top: auto;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        width: 100%;
+        height: 300px;
+    }
+
+    .ux-parkour .ux-art {
+        top: 0;
+        bottom: 75px;
+    }
+
+    .ux-parkour .ux-information {
+        top: auto;
+        bottom: 0;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .ux-stage {
+        grid-template-columns: 1fr;
+    }
+
+    .ux-project {
+        height: 300px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ux-float,
+    .ux-portal {
+        animation: none;
+    }
+
+    .ux-art {
+        transition: none;
+    }
+
+}

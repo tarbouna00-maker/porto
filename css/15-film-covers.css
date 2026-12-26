@@ -1,0 +1,22 @@
+/* PORTO — css/15-film-covers.css */
+#filming-projects .film-preview {
+    position: relative;
+    overflow: hidden;
+}
+
+#filming-projects .film-cover {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    z-index: 1;
+    pointer-events: none;
+}
+
+#filming-projects .film-play {
+    z-index: 2;
+}

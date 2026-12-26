@@ -1,0 +1,522 @@
+/* PORTO — css/09-parkour.css */
+/* =========================
+   PARKOUR — PROJECT DETAILS
+========================= */
+
+#parkour-project {
+    --pk-pink: #e56fc7;
+    --pk-cream: #e7d69e;
+    --pk-purple: #3f0d56;
+
+    color: #f5f2f3;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 10%,
+            #4c28504d,
+            transparent 45%
+        ),
+        #191622;
+
+    padding: 30px 0 70px;
+    overflow: hidden;
+}
+
+#parkour-project[hidden] {
+    display: none !important;
+}
+
+.pk-wrapper {
+    width: 91%;
+    max-width: 1440px;
+    margin: auto;
+}
+
+/* Back button */
+
+.pk-back {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: #bcb5ca;
+    font-size: 15px;
+}
+
+.pk-back span {
+    display: inline-grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: #d6a6ff;
+    color: #191622;
+    margin-right: 8px;
+    font-size: 21px;
+}
+
+/* HERO */
+
+.pk-hero {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 45px;
+    align-items: center;
+    padding: 45px 0;
+}
+
+.pk-intro small {
+    color: var(--pk-pink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pk-intro h1 {
+    font-size: clamp(45px, 6.5vw, 95px);
+    line-height: 1;
+    margin: 20px 0;
+}
+
+.pk-intro h1 em {
+    display: block;
+    color: var(--pk-cream);
+    font-family: Georgia, serif;
+    font-weight: 400;
+    font-size: .9em;
+    margin-top: 8px;
+}
+
+.pk-intro p {
+    color: #c7becf;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 470px;
+}
+
+.pk-intro h4 {
+    color: #d6a6ff;
+    font-size: 13px;
+    margin: 35px 0 10px;
+}
+
+/* Hero 3D image */
+
+.pk-hero-visual {
+    position: relative;
+    perspective: 1000px;
+    isolation: isolate;
+}
+
+.pk-hero-visual img {
+    display: block;
+    width: 100%;
+    object-fit: contain;
+
+    transform:
+        rotateX(var(--pk-rx, 0deg))
+        rotateY(var(--pk-ry, 0deg));
+
+    filter: drop-shadow(0 25px 25px #0008);
+
+    transition: transform .3s ease-out;
+}
+
+.pk-orbit {
+    position: absolute;
+    width: 105%;
+    height: 85%;
+    left: 50%;
+    top: 50%;
+    border: 2px solid;
+    border-radius: 50%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.pk-orbit-pink {
+    border-color: #e56fc799;
+    transform: translate(-50%, -50%) rotate(-12deg);
+}
+
+.pk-orbit-cyan {
+    border-color: #65e5ff88;
+    transform: translate(-50%, -50%) rotate(12deg);
+}
+
+/* Overview */
+
+.pk-overview {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 30px;
+    align-items: center;
+
+    background: #ffffff08;
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    padding: 25px;
+}
+
+.pk-overview h2 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.pk-overview p {
+    color: #c5bdce;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Sections */
+
+.pk-section {
+    border-top: 1px solid #ffffff18;
+    margin-top: 40px;
+    padding-top: 30px;
+}
+
+.pk-section h2 {
+    font-size: clamp(25px, 3vw, 40px);
+    margin: 0 0 12px;
+}
+
+.pk-section > p {
+    font-size: 16px;
+    color: #bdb5c9;
+    margin-bottom: 25px;
+}
+
+/* Visual identity */
+
+.pk-identity {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+}
+
+.pk-colors {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+}
+
+.pk-colors > div {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pk-colors span {
+    display: block;
+    width: 100%;
+    height: 85px;
+    border-radius: 8px;
+    border: 1px solid #ffffff25;
+    margin-bottom: 10px;
+}
+
+.pk-colors small {
+    display: block;
+    font-size: 11px;
+    color: #bdb5c9;
+    margin-top: 5px;
+}
+
+.pk-color-pink {
+    background: #e56fc7;
+}
+
+.pk-color-cream {
+    background: #e7d69e;
+}
+
+.pk-color-purple {
+    background: #3f0d56;
+}
+
+.pk-color-white {
+    background: #fcfffb;
+}
+
+.pk-color-black {
+    background: #000;
+}
+
+.pk-font {
+    border: 1px solid #ffffff20;
+    border-radius: 12px;
+    background: #292332;
+    padding: 25px;
+}
+
+.pk-font small {
+    color: #d6a6ff;
+    font-size: 12px;
+}
+
+.pk-font h3 {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 27px;
+    margin: 12px 0;
+}
+
+.pk-font p {
+    color: #bdb5c9;
+    font-size: 13px;
+}
+
+/* Image galleries */
+
+.pk-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.pk-two-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+#parkour-project figure {
+    margin: 0;
+}
+
+#parkour-project figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+
+    background: #211a2c;
+    border: 1px solid #ffffff25;
+    border-radius: 8px;
+
+    cursor: zoom-in;
+
+    transition:
+        transform .35s,
+        box-shadow .35s,
+        border-color .35s;
+}
+
+#parkour-project figure img:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: var(--pk-pink);
+    box-shadow: 0 0 25px #e56fc733;
+}
+
+#parkour-project figure img:focus-visible {
+    outline: 2px solid var(--pk-pink);
+    outline-offset: 4px;
+}
+
+#parkour-project figcaption {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Jump message */
+
+.pk-message {
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #ffffff20;
+
+    background:
+        linear-gradient(135deg, #3f0d5666, #211b2c);
+}
+
+.pk-message h3 {
+    color: var(--pk-cream);
+    font-size: 25px;
+}
+
+.pk-message p {
+    color: #c7becf;
+    line-height: 1.7;
+}
+
+/* Return button */
+
+.pk-return {
+    background: var(--pk-pink);
+    color: #191622;
+    border-radius: 50px;
+    border: none;
+    padding: 17px 30px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: .3s;
+}
+
+.pk-return:hover {
+    box-shadow: 0 0 25px #e56fc777;
+    transform: translateY(-4px);
+}
+
+/* Lightbox */
+
+#pk-lightbox {
+    margin: auto;
+
+    width: min(90vw, 1100px);
+    max-height: 90vh;
+    padding: 15px;
+
+    background: #17131e;
+    border: 1px solid var(--pk-pink);
+    border-radius: 15px;
+    color: white;
+}
+
+#pk-lightbox::backdrop {
+    background: #000d;
+    backdrop-filter: blur(10px);
+}
+
+#pk-lightbox-image {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+.pk-lightbox-close {
+    display: block;
+    margin: 0 0 10px auto;
+    background: var(--pk-pink);
+    color: #191622;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+}
+
+#pk-lightbox-caption {
+    text-align: center;
+    margin: 15px 0 5px;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
+
+    .pk-hero,
+    .pk-overview,
+    .pk-identity {
+        grid-template-columns: 1fr;
+    }
+
+    .pk-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .pk-grid,
+    .pk-two-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pk-colors {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pk-hero-visual img,
+    #parkour-project figure img {
+        transition: none;
+        transform: none;
+    }
+
+}
+/* ROTATING PORTAL */
+
+.ux-portal {
+    background: none;
+    isolation: isolate;
+}
+
+.ux-portal::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+
+    background: conic-gradient(
+        #e7b6e6,
+        #71617e,
+        #a1fff0,
+        #3f354c,
+        #e6b2f7,
+        #e7b6e6
+    );
+
+    animation: uxPortalSpin 5s linear infinite;
+
+    z-index: -1;
+}
+
+.ux-portal-inner {
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes uxPortalSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ux-portal::before {
+        animation: none;
+    }
+}
+#uiux-projects .ux-orbit-pink {
+    animation: uxOnlyPink 18s linear infinite;
+}
+
+#uiux-projects .ux-orbit-cyan {
+    animation: uxOnlyCyan 24s linear infinite;
+}
+
+#uiux-projects .ux-orbit-green {
+    animation: uxOnlyGreen 32s linear infinite;
+}
+
+@keyframes uxOnlyPink {
+    from { transform: translate(-50%, -50%) rotate(20deg); }
+    to { transform: translate(-50%, -50%) rotate(380deg); }
+}
+
+@keyframes uxOnlyCyan {
+    from { transform: translate(-50%, -50%) rotate(-25deg); }
+    to { transform: translate(-50%, -50%) rotate(-385deg); }
+}
+
+@keyframes uxOnlyGreen {
+    from { transform: translate(-50%, -50%) rotate(-10deg); }
+    to { transform: translate(-50%, -50%) rotate(350deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #uiux-projects .ux-orbit {
+        animation: none;
+    }
+}
